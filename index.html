@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Scale Lab, agencia agéntica en Lima. Agentes de IA para reportería, caja, contabilidad, SUNAT y pauta, con la data de tu negocio en tiempo real.">
+<meta name="description" content="Scale Lab, agencia agéntica en Lima. Dashboards, reportería y agentes de IA para caja, contabilidad, SUNAT y pauta, con la data de tu negocio en tiempo real.">
 <meta property="og:title" content="Scale Lab · Agencia agéntica en Lima"><meta property="og:description" content="Agentes de IA que trabajan para tu empresa. Data en tiempo real, al instante.">
-<meta property="og:image" content="media2/lima_expresa.jpg"><link rel="icon" href="favicon.svg">
+<meta property="og:image" content="https://scalelabperu.com/media2/lima_expresa.jpg"><link rel="icon" href="favicon.svg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body>
 <title>Scale Lab</title>
@@ -331,6 +331,31 @@ i.a{background:var(--acc)}i.b{background:#C9BCEB}
 .clients2 .cl-tile{transition:background .2s}
 .clients2 .cl-tile:hover{background:rgba(255,255,255,.04)}
 @media (max-width:760px){.clients2 .cl-logo{height:110px}}
+
+/* tarjetas de servicio con imagen (estilo Cleverit) */
+.svc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.sc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(27,15,58,.45)}
+.sc-img{aspect-ratio:4/3;background:#1B0F3A;overflow:hidden}
+.sc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.sc:hover .sc-img img{transform:scale(1.04)}
+.sc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sc-tag{font-size:.8rem;font-weight:600;color:var(--acc)}
+.sc-body h3{font-size:1.2rem}
+.sc-body p{color:var(--mute);font-size:.95rem}
+.sc-more{margin-top:auto;padding-top:8px;font-weight:600;color:var(--ink);text-decoration:none;font-size:.92rem}
+.sc-more:hover{color:var(--acc)}
+@media (max-width:960px){.svc-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.svc-cards{grid-template-columns:1fr}}
+/* fila de logos */
+.logos-row{padding-block:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.lr-h{text-align:center;color:var(--mute);font-size:.95rem;margin-bottom:22px}
+.lr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 72px}
+.lr img{display:block;height:auto;max-width:100%;opacity:.85;filter:grayscale(1);transition:opacity .2s}
+.lr img:hover{opacity:1}
+.lr-word{font:600 .95rem/1.15 var(--f-h);letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--ink);opacity:.8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lr img{filter:grayscale(1) invert(1)}}
+:root[data-theme="dark"] .lr img{filter:grayscale(1) invert(1)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -386,8 +411,8 @@ i.a{background:var(--acc)}i.b{background:#C9BCEB}
 
 <section class="sec" id="agentes-sec">
     <div class="wrap">
-      <div class="sec-h"><p class="kick">Los agentes</p><h2>Cinco agentes, cada uno con una tarea</h2><p>Cada uno trabaja con reglas que define tu equipo y le reporta a un área. Se activan de a uno, empezando por el que más horas te ahorra.</p></div>
-      <div class="agents" id="agents"></div>
+      <div class="sec-h"><p class="kick">Soluciones</p><h2>Una solución para cada parte del negocio</h2><p>Cada una trabaja con tus datos y con reglas que define tu equipo. Se activan de a una, empezando por la que más horas te ahorra.</p></div>
+      <div class="svc-cards" id="svcCards"></div>
     </div>
   </section>
 
@@ -445,13 +470,13 @@ i.a{background:var(--acc)}i.b{background:#C9BCEB}
     </div>
   </section>
 
-  <section class="sec band clients2">
+  <section class="logos-row">
     <div class="wrap">
-      <div class="sec-h"><p class="kick">Clientes</p><h2>Empresas que ya trabajan con nosotros</h2></div>
-      <div class="cl-grid">
-        <div class="cl-tile"><div class="cl-logo"><img src="clientes/tribeca.png" alt="Tribeca Inmobiliaria" style="width:130px"></div><b>Tribeca Inmobiliaria</b><span>Inmobiliario · Lima</span></div>
-        <div class="cl-tile"><div class="cl-logo"><img src="clientes/reyna.png" alt="Reyna Inmobiliaria" style="width:200px"></div><b>Reyna Inmobiliaria</b><span>Inmobiliario · Lima</span></div>
-        <div class="cl-tile"><div class="cl-logo"><span class="cl-word">Fondo de<br>inversión</span></div><b>Administradora de fondos</b><span>Finanzas · Lima · nombre confidencial</span></div>
+      <p class="lr-h">Empresas que ya confían en nosotros</p>
+      <div class="lr">
+        <img src="clientes/tribeca.png" alt="Tribeca Inmobiliaria" style="width:110px">
+        <img src="clientes/reyna.png" alt="Reyna Inmobiliaria" style="width:170px">
+        <span class="lr-word">Fondo de<br>inversión</span>
       </div>
     </div>
   </section>
@@ -604,12 +629,14 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[
 const K={ia:["","Agente IA"],au:["a","Automatización"],da:["d","Datos"]};
 
 
-const AG=[["chart","Agente de Reportería","Dashboard","Arma el tablero gerencial y el reporte del lunes, y responde preguntas como \"¿cuánto vendimos el sábado?\" con tu data.","Gerencia"],
-["reg","Agente de Caja","Administración","Cuadra cada noche caja, POS, Yape/Plin, bancos y apps de delivery, y avisa si alguien pagó de menos.","Administración"],
-["book","Agente Contable","Finanzas","Registra ventas, compras y bancos cada día con las reglas que aprueba tu contador.","Contabilidad"],
-["tax","Agente Tributario","SUNAT","Concilia el SIRE con tus libros, deja el PLE listo y avisa los vencimientos.","Contabilidad"],
-["ads","Agente de Pauta","Marketing","Revisa Meta Ads a diario y mueve el presupuesto a lo que trae ventas. Tú apruebas.","Marketing"]];
-document.getElementById("agents").innerHTML=AG.map(a=>`<div class="agent"><div class="agent-h"><span class="av">${svg(a[0])}</span><div><b>${a[1]}</b><small>${a[2]}</small></div></div><p>${a[3]}</p><div class="rep"><span>Reporta a <b>${a[4]}</b></span></div></div>`).join("");
+const SC=[
+["dash","Dashboards y reportería","Tu tablero gerencial y el reporte del lunes se arman solos, con la data de todos tus sistemas en tiempo real.","Gerencia"],
+["caja","Agente de Caja","Cuadra cada noche caja, POS, Yape/Plin, bancos y apps de delivery, y avisa si alguien pagó de menos.","Administración"],
+["conta","Agente Contable","Registra ventas, compras y bancos cada día con las reglas que aprueba tu contador.","Finanzas"],
+["sunat","Agente Tributario","Concilia el SIRE con tus libros, deja el PLE listo y avisa los vencimientos.","SUNAT"],
+["pauta","Agente de Pauta","Revisa Meta Ads a diario y mueve el presupuesto a lo que trae ventas. Tú apruebas.","Marketing"],
+["erp","ERP flexible","Un solo sistema que junta caja, planilla, compras y gastos, y al que se conectan las apps que ya usas.","Integraciones"]];
+document.getElementById("svcCards").innerHTML=SC.map(s=>`<article class="sc"><div class="sc-img"><img src="media3/${s[0]}.jpg" alt="" loading="lazy"></div><div class="sc-body"><span class="sc-tag">${s[3]}</span><h3>${s[1]}</h3><p>${s[2]}</p><a href="#contacto" class="sc-more">Conversemos →</a></div></article>`).join("");
 const INT=[["reg","InfoRest","POS y ventas"],["users","Buk","Planilla"],["tax","SUNAT","Tributario"],["bank","Bancos","Abonos"],["ads","Meta Ads","Publicidad"],["chat","WhatsApp","Alertas"],["grid","Excel","Reportes"]];
 document.getElementById("integ").innerHTML=INT.map(x=>`<div class="chip"><span class="ci">${svg(x[0])}</span><div style="min-width:0"><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join("");
 
