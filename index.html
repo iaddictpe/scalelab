@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Scale Lab, agencia agéntica en Lima. Agentes de IA para reportería, caja, contabilidad, SUNAT y pauta, con la data de tu negocio en tiempo real.">
+<meta property="og:title" content="Scale Lab · Agencia agéntica en Lima"><meta property="og:description" content="Agentes de IA que trabajan para tu empresa. Data en tiempo real, al instante.">
+<meta property="og:image" content="media2/lima_expresa.jpg"><link rel="icon" href="favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Scale Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sitio de 6 páginas por hash. Editorial y sobrio: blanco, tinta casi negra, reglas finas, un verde de "números en orden" como único acento, sin íconos ni degradados. */
+:root{
+  --bg:#FBFBF9;--card:#FFFFFF;--ink:#151515;--mute:#62625E;--line:#E4E3DE;
+  --acc:#6D28D9;--acc-soft:#F1EBFF;--band:#1B0F3A;--band-ink:#F4F1FF;--band-mute:#B3A8D6;
+  --ok:#1E7A55;--warn:#B4561B;
+  --f-h:"Schibsted Grotesk",Inter,system-ui,sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121211;--card:#1A1A19;--ink:#F1F0EC;--mute:#A3A29C;--line:#2E2E2B;
+  --acc:#B794FF;--acc-soft:#251A40;--band:#140A2E;--ok:#5DBB93;--warn:#E09A63;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121211;--card:#1A1A19;--ink:#F1F0EC;--mute:#A3A29C;--line:#2E2E2B;
+  --acc:#B794FF;--acc-soft:#251A40;--band:#140A2E;--ok:#5DBB93;--warn:#E09A63;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--card)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-h);font-weight:600;line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.4rem)}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+h3{font-size:1.12rem}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(56px,8vw,96px)}
+.sec-h{display:grid;gap:10px;margin-bottom:32px;max-width:720px}
+.sec-h p{color:var(--mute);font-size:1.05rem}
+.kick{font-size:.9rem;font-weight:500;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font:600 .95rem var(--f-b);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;padding-block:12px}
+.logo{display:inline-block;text-decoration:none;font:700 1.35rem var(--f-h);letter-spacing:-.05em;color:var(--ink)}
+.logo .dot{color:var(--acc)}
+.logo svg{width:28px;height:34px;flex:none}
+.menu{display:flex;gap:4px;margin-left:auto}
+.menu a{text-decoration:none;font-size:.93rem;color:var(--mute);padding:8px 12px;border-radius:8px}
+.menu a:hover{color:var(--ink);background:var(--bg)}
+.menu a[aria-current="page"]{color:var(--ink);font-weight:600}
+.nav .btn{padding:9px 16px;font-size:.9rem}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);cursor:pointer}
+@media (max-width:920px){
+  .burger{display:block}.nav>.btn{display:none}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(16px,env(safe-area-inset-left,0px)) 16px}
+  .menu.open{display:flex}.menu a{padding:12px}
+}
+
+/* pages */
+.page[hidden]{display:none}
+.page-head{padding-block:clamp(48px,7vw,80px) 8px}
+.page-head p{color:var(--mute);font-size:1.1rem;max-width:62ch;margin-top:14px}
+
+/* hero */
+.hero{padding-block:clamp(48px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero p.lead{color:var(--mute);font-size:1.15rem;margin-top:18px;max-width:52ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:26px;font-size:.88rem;color:var(--mute)}
+.trust span+span::before{content:"·";margin:0 14px;color:var(--line)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+/* mock panel */
+.mock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.mock-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mock-top b{color:var(--ink);font-family:var(--f-h);font-size:.95rem}
+.tagx{font-size:.75rem;font-weight:500;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--mute);white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kp div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.kp span{display:block;font-size:.74rem;color:var(--mute)}
+.kp b{display:block;font:700 1.25rem var(--f-h);font-variant-numeric:tabular-nums}
+.kp i{font-style:normal;font-size:.74rem;font-weight:600}
+.up{color:var(--ok)}.dn{color:var(--warn)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:16px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.bars i{flex:1;background:var(--line);border-radius:2px 2px 0 0}
+.bars i.on{background:var(--acc)}
+.al{margin-top:12px;display:grid;gap:6px}
+.al div{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.al div::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:var(--warn)}
+.al div.g::before{background:var(--ok)}
+@media (max-width:480px){.kp{grid-template-columns:1fr 1fr}.kp div:last-child{grid-column:1/-1}}
+
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--card)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding-block:18px;font-weight:600;color:var(--mute);font-size:.95rem}
+.strip small{font-size:.9rem;font-weight:500;color:var(--mute)}
+
+/* grids */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+@media (max-width:900px){.g3{grid-template-columns:1fr}}
+@media (max-width:760px){.g2{grid-template-columns:1fr}}
+.card{background:transparent;border:0;border-top:1px solid var(--ink);border-radius:0;padding:20px 0 8px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{color:var(--mute);font-size:.95rem}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:.94rem}
+.card li{margin:3px 0}
+.card .more{margin-top:auto;padding-top:6px;font-weight:600;color:var(--acc);text-decoration:none;font-size:.93rem}
+.ic{display:none}
+.ic svg{width:21px;height:21px}
+.pain{font:600 2.4rem var(--f-h);letter-spacing:-.03em;color:var(--ink)}
+
+/* band */
+.band{background:var(--band);color:var(--band-ink)}
+.band .sec-h p,.band p{color:var(--band-mute)}
+.band .kick{color:var(--band-mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{border-top:2px solid #C6F432;padding-top:14px;display:grid;gap:6px;align-content:start}
+.step b{font-family:var(--f-h);font-weight:600;font-size:1.4rem;letter-spacing:-.02em}
+.step .t{font-size:.85rem;color:var(--band-mute)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;gap:40px}
+.svc-blk{display:grid;grid-template-columns:280px 1fr;gap:28px}
+.svc-blk>div:first-child p{color:var(--mute);margin-top:8px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;display:grid;gap:4px;min-width:0}
+.item b{font-size:1rem}
+.item span{color:var(--mute);font-size:.92rem}
+.kind{justify-self:start;align-self:flex-start;font-size:.8rem;font-weight:500;color:var(--acc)}
+.kind.d{color:var(--mute)}
+.kind.a{color:var(--mute)}
+@media (max-width:860px){.svc-blk{grid-template-columns:1fr}.items{grid-template-columns:1fr}}
+
+/* industrias */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:9px 16px;font:500 .92rem var(--f-b);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ipanel{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}
+.ipanel h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-top:8px}
+.plist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;color:var(--mute)}
+.plist li{padding-left:22px;position:relative}
+.plist li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--warn)}
+.mods{display:grid;gap:8px;align-content:start}
+.mod{display:grid;grid-template-columns:30px 1fr;gap:2px 12px;border-top:1px solid var(--line);padding:12px 0}
+.mod .n{grid-row:span 2;width:28px;height:28px;color:var(--mute);display:grid;place-items:center;font:600 .8rem var(--f-h)}
+.mod span{color:var(--mute);font-size:.9rem}
+@media (max-width:860px){.ipanel{grid-template-columns:1fr}}
+
+/* proyectos */
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.proj+.proj{margin-top:20px}
+.proj-top{padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:1.2fr .8fr;gap:28px;border-bottom:1px solid var(--line)}
+.proj-top h3{font-size:clamp(1.3rem,2.4vw,1.75rem);margin-top:10px}
+.proj-top p{color:var(--mute);margin-top:10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:12px}
+.facts b{display:block;font:600 1.5rem var(--f-h);letter-spacing:-.02em}
+.facts span{font-size:.82rem;color:var(--mute)}
+.proj-mid{display:grid;grid-template-columns:1fr 1fr}
+.proj-mid>div{padding:clamp(20px,3.5vw,32px)}
+.proj-mid>div+div{border-left:1px solid var(--line)}
+.proj-mid h4{margin:0 0 10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.proj-mid ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.95rem}
+.proj-mid li span{color:var(--mute)}
+@media (max-width:860px){.proj-top,.proj-mid{grid-template-columns:1fr}.proj-mid>div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--acc);font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--mute);margin-top:10px}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cinfo{display:grid;gap:10px}
+.cinfo div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cinfo span{color:var(--mute)}
+.pending{color:var(--warn);font-weight:600}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+
+/* cta final */
+.final{background:var(--band);color:var(--band-ink);border-radius:20px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.final p{color:var(--band-mute);margin-top:8px;max-width:52ch}
+.final .btn{background:#C6F432;color:#1B0F3A;border-color:#C6F432}
+
+footer{border-top:1px solid var(--line);background:var(--card);padding-block:32px;font-size:.9rem;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* hero con video */
+.hero.vh{position:relative;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:flex-end;padding-block:120px 72px;background:#0d0820;color:#fff}
+.hero.vh .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero.vh::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,8,32,.35) 0%,rgba(13,8,32,.55) 45%,rgba(13,8,32,.92) 100%)}
+.hero.vh .wrap{position:relative;z-index:2;display:block;width:100%}
+.hero.vh .wrap>div{max-width:760px}
+.hero.vh .kick{color:#C9B8FF}
+.hero.vh p.lead{color:rgba(255,255,255,.82)}
+.hero.vh .btn{background:#fff;color:#1B0F3A;border-color:#fff}
+.hero.vh .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.hero.vh .trust{color:rgba(255,255,255,.75)}
+/* agentes */
+.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.agent-h{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:12px;background:var(--band);color:#fff;display:grid;place-items:center;font:700 1rem var(--f-h);letter-spacing:-.04em;flex:none}
+.av i{font-style:normal;color:#C6F432}
+.agent-h b{display:block;font-family:var(--f-h);font-size:1.08rem}
+.agent-h small{color:var(--mute);font-size:.82rem}
+.agent p{color:var(--mute);font-size:.94rem}
+.agent .rep{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:.84rem;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.agent .rep b{color:var(--ink);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--ok);font-weight:600}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+@media (max-width:900px){.agents{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.agents{grid-template-columns:1fr}}
+/* split con foto */
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.split .vid{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#0d0820}.split video{width:100%;height:100%;object-fit:cover;display:block}
+.lead2{color:var(--mute);font-size:1.05rem;margin-top:14px}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.ticks li{padding-left:26px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.card img.ph{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:6px}
+.final{position:relative;overflow:hidden}.final>*{position:relative;z-index:1}.final .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.55}
+
+/* integraciones */
+.integ{background:var(--card);border-bottom:1px solid var(--line);padding-block:28px}
+.integ-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
+.integ-h b{font-family:var(--f-h);font-size:1.05rem}
+.integ-h span{color:var(--mute);font-size:.92rem}
+.integ-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.chip{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;background:var(--bg)}
+.chip .ci{width:32px;height:32px;border-radius:8px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;flex:none}
+.chip .ci svg{width:18px;height:18px}
+.chip b{display:block;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip small{display:block;font-size:.74rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px){.integ-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.integ-g{grid-template-columns:1fr 1fr}}
+/* avatar de agente con icono */
+.av{background:var(--acc)!important;position:relative}
+.av svg{width:22px;height:22px;color:#fff}
+.av .st{position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:#C6F432;border:2px solid var(--card)}
+
+/* agentes en lista */
+.agents{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 48px!important}
+.agent{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:18px 0!important;display:grid!important;grid-template-columns:44px 1fr;gap:4px 16px!important}
+.agent .agent-h{display:contents}
+.agent .av{grid-row:span 3;width:40px!important;height:40px!important;border-radius:10px!important}
+.agent .agent-h>div{grid-column:2}
+.agent p{grid-column:2}
+.agent .rep{grid-column:2;border:0!important;padding-top:2px!important;margin-top:0!important}
+@media (max-width:760px){.agents{grid-template-columns:1fr!important}}
+/* tablero */
+.dash-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.dl{margin:22px 0 0;display:grid;gap:14px}
+.dl div{border-top:1px solid var(--line);padding-top:12px}
+.dl dt{font-weight:600}
+.dl dd{margin:2px 0 0;color:var(--mute);font-size:.95rem}
+.dash{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;font-size:.85rem}
+.dash-top{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dash-top span{color:var(--mute);font-size:.78rem}
+.dash-body{display:grid;grid-template-columns:120px 1fr}
+.dash-nav{display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-right:1px solid var(--line);background:var(--bg)}
+.dash-nav span{padding:7px 10px;border-radius:7px;color:var(--mute)}
+.dash-nav span.on{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.dash-main{padding:14px;display:grid;gap:12px;min-width:0}
+.dk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dk div{border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-width:0}
+.dk small{display:block;color:var(--mute);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk b{display:block;font:600 1.05rem var(--f-h);white-space:nowrap}
+.dk em{font-style:normal;font-size:.72rem;font-weight:600}
+.dchart{border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.dlab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--mute);font-size:.75rem}
+.dlab i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+i.a{background:var(--acc)}i.b{background:#C9BCEB}
+.bars2{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:120px;margin-top:10px;align-items:end}
+.bars2>div{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:3px;height:100%;align-items:end}
+.bars2 i{display:block;border-radius:3px 3px 0 0}
+.bars2 small{grid-column:1/-1;text-align:center;color:var(--mute);font-size:.7rem}
+.dal{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dal li{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:8px 10px;color:var(--mute)}
+.dal b{color:var(--ink);margin-right:4px}
+@media (max-width:960px){.dash-wrap{grid-template-columns:1fr}}
+@media (max-width:560px){.dash-body{grid-template-columns:1fr}.dash-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.dk{grid-template-columns:1fr 1fr}}
+
+/* clientes */
+.clients{padding-block:36px;border-bottom:1px solid var(--line)}
+.cl-h{color:var(--mute);font-size:.9rem;margin-bottom:18px}
+.cl-row{display:flex;flex-wrap:wrap;align-items:center;gap:28px 64px}
+.cl-row img{display:block;height:auto;max-width:100%}
+.cl-tri{width:120px}.cl-rey{width:190px}
+.cl-rubro{display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:24px}
+.cl-rubro b{font:600 1.05rem var(--f-h);letter-spacing:.06em;text-transform:uppercase}
+.cl-rubro small{color:var(--mute);font-size:.8rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cl-row img{filter:invert(1)}}
+:root[data-theme="dark"] .cl-row img{filter:invert(1)}
+
+/* clientes v2 */
+.cl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cl-tile{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:2px}
+.cl-logo{height:120px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--bg);margin-bottom:14px}
+.cl-logo img{display:block;max-width:80%;height:auto}
+.cl-word{font:600 1.15rem/1.15 var(--f-h);letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.cl-tile b{font-size:1rem}
+.cl-tile span{color:var(--mute);font-size:.88rem}
+@media (max-width:760px){.cl-grid{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cl-logo img{filter:invert(1)}}
+:root[data-theme="dark"] .cl-logo img{filter:invert(1)}
+
+/* clientes v3: banda oscura */
+.clients2 .cl-grid{gap:0;border-top:1px solid rgba(255,255,255,.14);border-left:1px solid rgba(255,255,255,.14)}
+.clients2 .cl-tile{background:transparent;border:0;border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);border-radius:0;padding:28px 28px 24px}
+.clients2 .cl-logo{background:transparent;height:150px;margin-bottom:18px}
+.clients2 .cl-logo img{filter:invert(1)!important}
+.clients2 .cl-word{color:#fff!important;font-size:1.4rem}
+.clients2 .cl-tile b{color:var(--band-ink)}
+.clients2 .cl-tile span{color:var(--band-mute)}
+.clients2 .cl-tile{transition:background .2s}
+.clients2 .cl-tile:hover{background:rgba(255,255,255,.04)}
+@media (max-width:760px){.clients2 .cl-logo{height:110px}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="tube"><path d="M8 4V32a7 7 0 0 0 14 0V4z"/></clipPath>
+    <symbol id="mark" viewBox="0 0 30 46">
+      <rect x="0" y="19" width="30" height="30" fill="var(--acc)" clip-path="url(#tube)"/>
+      <path d="M15 25h5M15 31h5M15 37h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M15 10h5M15 15h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M4 4h22M8 4V32a7 7 0 0 0 14 0V4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="13" r="2.2" fill="var(--acc)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Scale Lab, inicio">scale<span class="dot">.</span>lab</a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#industrias">Industrias</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="#contacto">Agenda un diagnóstico</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+</header>
+
+<main>
+<!-- INICIO -->
+<div class="page" id="p-inicio">
+  <section class="hero vh">
+    <video class="bgv" autoplay muted loop playsinline preload="metadata" poster="media2/lima_expresa.jpg" aria-hidden="true"><source src="media2/lima_expresa.mp4" type="video/mp4"></video>
+    <div class="wrap">
+      <div>
+        <p class="kick">Agencia agéntica · Lima, Perú</p>
+        <h1 style="margin-top:12px">Agentes de IA que trabajan para tu empresa. Tu equipo decide.</h1>
+        <p class="lead">Diseñamos y operamos agentes que arman tus reportes, cuadran caja, contabilizan y atienden clientes todos los días. Tú ves la data de cada local o área en tiempo real, al instante y desde el celular.</p>
+        <div class="cta-row"><a class="btn" href="#contacto">Agenda un diagnóstico</a><a class="btn ghost" href="#agentes-sec">Conoce a los agentes</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="integ"><div class="wrap">
+    <div class="integ-h"><b>Integraciones</b><span>Los agentes trabajan sobre los sistemas que ya usas. No cambias nada.</span></div>
+    <div class="integ-g" id="integ"></div>
+  </div></section>
+  
+  
+  
+
+<section class="sec" id="agentes-sec">
+    <div class="wrap">
+      <div class="sec-h"><p class="kick">Los agentes</p><h2>Cinco agentes, cada uno con una tarea</h2><p>Cada uno trabaja con reglas que define tu equipo y le reporta a un área. Se activan de a uno, empezando por el que más horas te ahorra.</p></div>
+      <div class="agents" id="agents"></div>
+    </div>
+  </section>
+
+  <section class="sec split-sec" style="padding-top:0">
+    <div class="wrap split">
+      <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="media/caso.jpg" aria-hidden="true"><source src="media/caso.mp4" type="video/mp4"></video></div>
+      <div><p class="kick">Control</p><h2 style="margin-top:10px">Nada se paga, se publica ni se registra sin tu visto bueno</h2>
+        <p class="lead2">Los agentes preparan el trabajo y tu equipo lo aprueba con un clic. Cada acción queda en una bitácora que puede revisar tu contador o tu auditor.</p>
+        <ul class="ticks"><li>Aprobación humana para pagos, publicaciones y asientos</li><li>Alertas por WhatsApp cuando algo no cuadra</li><li>Bitácora lista para tu contador o auditor</li></ul></div>
+    </div>
+  </section>
+
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><p class="kick">El problema</p><h2>Lo que vemos en casi todas las empresas</h2></div>
+      <div class="g3">
+        <div class="card"><span class="pain">30 días</span><h3>Los números llegan tarde</h3><p>Se sabe cuánto ganó cada área cuando cierra el contador. Para entonces ya no se puede corregir nada.</p></div>
+        <div class="card"><span class="pain">3 a 4 h</span><h3>Al día armando reportes a mano</h3><p>Cuadrar caja, pasar facturas y juntar números en Excel. Es el tiempo que suele irse en un negocio con dos o tres locales.</p></div>
+        <div class="card"><span class="pain">S/ ?</span><h3>La pauta no se mide en ventas</h3><p>Se invierte en Meta sin saber cuántas mesas, citas o ventas trae cada anuncio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><p class="kick">Qué hacemos</p><h2>Un solo sistema y tres frentes de trabajo</h2><p>Se contratan por separado o juntos. Lo que conectamos una vez sirve para el siguiente frente. <a href="#servicios" style="color:var(--acc);font-weight:600;text-decoration:none">Ver todos los servicios →</a></p></div>
+      <div class="g3">
+        <div class="card"><span class="ic" data-i="db"></span><h3>Datos y gestión</h3><p>ERP flexible y tablero gerencial con resultados por local o área, cada semana.</p></div>
+        <div class="card"><span class="ic" data-i="book"></span><h3>Administración y finanzas</h3><p>Caja, facturas, conciliación y contabilidad al día, con aprobación de tu equipo.</p></div>
+        <div class="card"><span class="ic" data-i="ads"></span><h3>Marketing y ventas</h3><p>Pauta medida en ventas, reseñas y clientes frecuentes que vuelven.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band">
+    <div class="wrap">
+      <div class="sec-h"><p class="kick">Cómo trabajamos</p><h2>Primero probamos con tu data. Después escalamos.</h2></div>
+      <div class="steps">
+        <div class="step"><span class="t">1 semana</span><b>Diagnóstico</b><p>Medimos cuántas horas y cuánta plata se van hoy.</p></div>
+        <div class="step"><span class="t">30 días</span><b>Piloto</b><p>Un frente funcionando con tus datos reales y una meta acordada.</p></div>
+        <div class="step"><span class="t">Según alcance</span><b>Implementación</b><p>Integración, capacitación y paso a producción.</p></div>
+        <div class="step"><span class="t">Mensual</span><b>Operación</b><p>Soporte, monitoreo y mejoras continuas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><p class="kick">Proyectos</p><h2>Cómo se ve en la práctica</h2></div>
+      <div class="g2">
+        <div class="card"><span class="kind">Restaurantes y bares</span><h3>Utilidad por local, cada semana</h3><p>Ventas, costo primo, gastos del local, planilla de Buk y depreciación en un tablero, con alertas del día.</p><a class="more" href="#proyectos">Ver proyecto →</a></div>
+        <div class="card"><span class="kind">Fondos colectivos</span><h3>Reportes regulatorios sin diferencias</h3><p>Data warehouse para la SMV y agentes que concilian y contabilizan miles de comprobantes al mes.</p><a class="more" href="#proyectos">Ver proyecto →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band clients2">
+    <div class="wrap">
+      <div class="sec-h"><p class="kick">Clientes</p><h2>Empresas que ya trabajan con nosotros</h2></div>
+      <div class="cl-grid">
+        <div class="cl-tile"><div class="cl-logo"><img src="clientes/tribeca.png" alt="Tribeca Inmobiliaria" style="width:130px"></div><b>Tribeca Inmobiliaria</b><span>Inmobiliario · Lima</span></div>
+        <div class="cl-tile"><div class="cl-logo"><img src="clientes/reyna.png" alt="Reyna Inmobiliaria" style="width:200px"></div><b>Reyna Inmobiliaria</b><span>Inmobiliario · Lima</span></div>
+        <div class="cl-tile"><div class="cl-logo"><span class="cl-word">Fondo de<br>inversión</span></div><b>Administradora de fondos</b><span>Finanzas · Lima · nombre confidencial</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="wrap"><div class="final"><div><h2>¿Qué tarea le quita más horas a tu equipo?</h2><p>En la reunión de diagnóstico salimos con el primer paso definido y la meta para medirlo.</p></div><a class="btn" href="#contacto">Conversemos</a></div></div></section>
+</div>
+
+<!-- SERVICIOS -->
+<div class="page" id="p-servicios" hidden>
+  <section class="page-head"><div class="wrap"><p class="kick">Servicios</p><h1 style="margin-top:10px">Todo lo que podemos poner a trabajar</h1><p>Cada servicio dice si es un agente de IA, una automatización con reglas o una capa de datos. Ninguno reemplaza a tu equipo: le quita el trabajo repetitivo.</p></div></section>
+  <section class="sec" style="padding-top:32px"><div class="wrap svc" id="svc"></div></section>
+</div>
+
+<!-- INDUSTRIAS -->
+<div class="page" id="p-industrias" hidden>
+  <section class="page-head"><div class="wrap"><p class="kick">Industrias</p><h1 style="margin-top:10px">Paquetes armados para cada rubro</h1><p>Los mismos módulos, ordenados según el dolor de tu sector.</p></div></section>
+  <section class="sec" style="padding-top:32px"><div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Industrias" id="tabs"></div>
+    <div class="ipanel" role="tabpanel" id="ipanel" aria-live="polite"></div>
+  </div></section>
+</div>
+
+<!-- PROYECTOS -->
+<div class="page" id="p-proyectos" hidden>
+  <section class="page-head"><div class="wrap"><p class="kick">Proyectos</p><h1 style="margin-top:10px">Cómo se ve en la práctica</h1><p>Dos proyectos tipo. Por confidencialidad no publicamos nombres de clientes.</p></div></section>
+  <section class="sec" style="padding-top:32px"><div class="wrap">
+    <article class="proj">
+      <div class="proj-top">
+        <div><span class="kind">Restaurantes y bares · 2 locales</span><h3>Un ERP flexible para ver cuánto le queda a cada local, cada semana.</h3><p>Juntamos caja, InfoRest, Buk, SUNAT, reservas y Meta en un solo tablero. El gerente ve ventas, costo primo, gastos, depreciación y utilidad neta por local, sin esperar el cierre del contador.</p></div>
+        <div class="facts">
+          <div><b>8</b><span>sistemas conectados</span></div>
+          <div><b>Lunes</b><span>reporte de una página por local</span></div>
+          <div><b>Diario</b><span>alertas de gastos y excepciones</span></div>
+          <div><b>3 niveles</b><span>de clientes según frecuencia y gasto</span></div>
+        </div>
+      </div>
+      <div class="proj-mid">
+        <div><h4>El desafío</h4><ul>
+          <li><b>Resultados tarde.</b> <span>Cuánto ganó cada local se sabía al cierre de mes.</span></li>
+          <li><b>Costo escondido.</b> <span>Platos con cambios que suben el costo y no se cobran.</span></li>
+          <li><b>Gastos sin control.</b> <span>Luz, agua y alquiler se revisaban al llegar el recibo.</span></li>
+          <li><b>Clientes sin memoria.</b> <span>Nadie sabía quién venía cada semana.</span></li></ul></div>
+        <div><h4>La solución</h4><ul>
+          <li><b>Resultados por local</b> <span>hasta la utilidad neta, contra el periodo anterior.</span></li>
+          <li><b>Alertas del día</b> <span>cuando un gasto o insumo se dispara.</span></li>
+          <li><b>Clientes por nivel</b> <span>y mesa guardada cuando reserva un cliente top.</span></li>
+          <li><b>Activo fijo</b> <span>con depreciación mensual por local.</span></li></ul></div>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="proj-top">
+        <div><span class="kind">Fondos colectivos · entidad supervisada por la SMV</span><h3>Primero, reportes exactos para el regulador. Después, la contabilidad en automático.</h3><p>Un data warehouse regulatorio entrega reportes trazables sin reemplazar sistemas. Sobre ese mismo modelo de datos, agentes de IA concilian y contabilizan cada comprobante del mes.</p></div>
+        <div class="facts">
+          <div><b>0%</b><span>meta de diferencias en reportes SMV</span></div>
+          <div><b>&lt; 1 h</b><span>meta de cierre mensual (hoy 8 h)</span></div>
+          <div><b>27 mil</b><span>comprobantes al mes</span></div>
+          <div><b>3 semanas</b><span>para la primera fase en producción</span></div>
+        </div>
+      </div>
+      <div class="proj-mid">
+        <div><h4>El desafío</h4><ul>
+          <li><b>Regulatorio.</b> <span>Reportes observados por tardíos y fuera de formato.</span></li>
+          <li><b>Integración.</b> <span>Más de 100 líneas por operación y contabilidad recibe 1 a 3.</span></li>
+          <li><b>Operación.</b> <span>Conciliación manual de miles de comprobantes al mes.</span></li></ul></div>
+        <div><h4>La solución</h4><ul>
+          <li><b>Data warehouse regulatorio</b> <span>sin tocar producción.</span></li>
+          <li><b>Agente de conciliación</b> <span>que cruza cada abono con su cuota.</span></li>
+          <li><b>Agente contable y tributario</b> <span>con reglas aprobadas por contabilidad.</span></li></ul></div>
+      </div>
+    </article>
+  </div></section>
+</div>
+
+<!-- CÓMO TRABAJAMOS -->
+<div class="page" id="p-como-trabajamos" hidden>
+  <section class="page-head"><div class="wrap"><p class="kick">Cómo trabajamos</p><h1 style="margin-top:10px">Los agentes proponen. Tu equipo decide.</h1><p>Avanzamos por fases cortas, cada una con algo funcionando que puedes revisar antes de pagar la siguiente.</p></div></section>
+  <section class="sec band" style="margin-top:40px"><div class="wrap">
+    <div class="steps">
+      <div class="step"><span class="t">1 semana</span><b>Diagnóstico</b><p>Revisamos procesos y sistemas, y elegimos el frente que más rápido devuelve la inversión.</p></div>
+      <div class="step"><span class="t">30 días</span><b>Piloto</b><p>Un frente con tus datos reales y una meta acordada: horas ahorradas, costo o ventas.</p></div>
+      <div class="step"><span class="t">Según alcance</span><b>Implementación</b><p>Integración, capacitación del equipo y paso a producción con pruebas en paralelo.</p></div>
+      <div class="step"><span class="t">Mensual</span><b>Operación</b><p>Soporte, respaldos, monitoreo y mejoras continuas.</p></div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sec-h"><p class="kick">Principios</p><h2>Control y datos, siempre de tu lado</h2></div>
+    <div class="g3" id="why"></div>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><p class="kick">Preguntas frecuentes</p><h2>Lo que más nos preguntan</h2></div>
+    <div class="faq">
+      <details><summary>¿Tengo que cambiar mis sistemas?</summary><p>No. Nos conectamos a lo que ya usas (POS, InfoRest, Buk, SUNAT, bancos, Meta, Excel) y juntamos todo en un solo lugar.</p></details>
+      <details><summary>¿La IA toma decisiones sola?</summary><p>No. Los agentes proponen y dejan todo registrado. Nada se paga, se publica ni se registra sin las reglas que aprueba tu equipo.</p></details>
+      <details><summary>¿Cuánto tiempo toma?</summary><p>El diagnóstico dura una semana y el piloto 30 días. La implementación completa depende de cuántos sistemas conectamos.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Precio cerrado por fase, 50% al empezar y 50% contra entrega funcionando. La operación es un fee mensual.</p></details>
+      <details><summary>¿De quién son los datos?</summary><p>Tuyos. Las cuentas y la infraestructura quedan a nombre de tu empresa, y tú decides quién ve qué.</p></details>
+    </div>
+  </div></section>
+</div>
+
+<!-- CONTACTO -->
+<div class="page" id="p-contacto" hidden>
+  <section class="page-head"><div class="wrap"><p class="kick">Contacto</p><h1 style="margin-top:10px">Agenda un diagnóstico</h1><p>Cuéntanos qué tarea le quita más horas a tu equipo. En una reunión de 30 minutos salimos con el primer paso definido.</p></div></section>
+  <section class="sec" style="padding-top:32px"><div class="wrap contact">
+    <div class="card"><h3>Escríbenos</h3>
+      <div class="cinfo">
+        <div><span>WhatsApp</span><b class="pending">Por definir</b></div>
+        <div><span>Correo</span><b class="pending">Por definir</b></div>
+        <div><span>Ciudad</span><b>Lima, Perú</b></div>
+      </div>
+    </div>
+    <div class="card"><h3>Para la primera reunión, ten a mano</h3>
+      <ul><li>Qué sistemas usan hoy (caja, contabilidad, planilla, CRM).</li><li>Las tareas que más horas le quitan al equipo.</li><li>El número que te gustaría ver cada lunes.</li></ul>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio" style="font-size:1.1rem">scale<span class="dot">.</span>lab</a>
+    <nav aria-label="Pie"><a href="#servicios">Servicios</a><a href="#industrias">Industrias</a><a href="#proyectos">Proyectos</a><a href="#como-trabajamos">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
+    <span>Agencia agéntica · Lima, Perú · © 2026 Scale Lab</span>
+  </div>
+</footer>
+
+<script>
+const ICON={
+  ask:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>',
+  reg:'<rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V5h10v6M7 15h2M11 15h2M15 15h2"/>',
+  tax:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r=".8"/><circle cx="14.5" cy="14.5" r=".8"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>',
+  db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  book:'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h6"/>',
+  ads:'<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>',
+  list:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  loop:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  code:'<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 7v2M12 17v-2"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+document.querySelectorAll("[data-i]").forEach(e=>e.innerHTML=svg(e.dataset.i));
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const K={ia:["","Agente IA"],au:["a","Automatización"],da:["d","Datos"]};
+
+
+const AG=[["chart","Agente de Reportería","Dashboard","Arma el tablero gerencial y el reporte del lunes, y responde preguntas como \"¿cuánto vendimos el sábado?\" con tu data.","Gerencia"],
+["reg","Agente de Caja","Administración","Cuadra cada noche caja, POS, Yape/Plin, bancos y apps de delivery, y avisa si alguien pagó de menos.","Administración"],
+["book","Agente Contable","Finanzas","Registra ventas, compras y bancos cada día con las reglas que aprueba tu contador.","Contabilidad"],
+["tax","Agente Tributario","SUNAT","Concilia el SIRE con tus libros, deja el PLE listo y avisa los vencimientos.","Contabilidad"],
+["ads","Agente de Pauta","Marketing","Revisa Meta Ads a diario y mueve el presupuesto a lo que trae ventas. Tú apruebas.","Marketing"]];
+document.getElementById("agents").innerHTML=AG.map(a=>`<div class="agent"><div class="agent-h"><span class="av">${svg(a[0])}</span><div><b>${a[1]}</b><small>${a[2]}</small></div></div><p>${a[3]}</p><div class="rep"><span>Reporta a <b>${a[4]}</b></span></div></div>`).join("");
+const INT=[["reg","InfoRest","POS y ventas"],["users","Buk","Planilla"],["tax","SUNAT","Tributario"],["bank","Bancos","Abonos"],["ads","Meta Ads","Publicidad"],["chat","WhatsApp","Alertas"],["grid","Excel","Reportes"]];
+document.getElementById("integ").innerHTML=INT.map(x=>`<div class="chip"><span class="ci">${svg(x[0])}</span><div style="min-width:0"><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join("");
+
+const SVC=[
+ {name:"Datos y gestión",desc:"La base de todo: un solo lugar con tus números, listo para decidir.",items:[
+  ["da","ERP flexible a medida","Caja, planilla, compras, gastos y activo fijo en un sistema al que se le conectan las apps que ya usas."],
+  ["ia","Agentes de dashboard y reportería","Arman el tablero gerencial y el reporte del lunes solos, con alertas cuando algo se sale de lo normal."],
+  ["da","Tablero gerencial","Resultados por local o área hasta la utilidad neta, comparados con el periodo anterior."],
+  ["ia","Pregúntale a tu empresa","Escribe \"¿cuánto vendimos en octubre por canal?\" y responde con tu data real, en el chat o por WhatsApp."],
+  ["au","Reporte del lunes","Una página por local o área, con lo que subió, lo que bajó y qué revisar."]]},
+ {name:"Administración y finanzas",desc:"El back office que hoy se hace a mano, con control humano.",items:[
+  ["ia","Cierre de caja y conciliación","Cruza caja, POS, bancos y apps de delivery, y avisa si alguien pagó de menos."],
+  ["ia","Facturas e insumos","Carga las facturas solas y avisa cuando un proveedor sube el precio."],
+  ["ia","Contabilidad y SUNAT","Ventas, compras y bancos ordenados cada día, SIRE conciliado y vencimientos avisados."],
+  ["au","Cobranza","Recordatorios por WhatsApp y correo con link de pago, y reporte de quién pagó."]]},
+ {name:"Marketing y ventas",desc:"Más clientes, mejor atendidos y medidos hasta la venta.",items:[
+  ["ia","Agente de Meta Ads","Revisa la pauta a diario y mueve el presupuesto a lo que sí vende. Tú apruebas."],
+  ["da","Clientes frecuentes","Niveles según frecuencia y gasto, alertas de quién se está yendo y campañas para que vuelvan."],
+  ["ia","Reseñas y reputación","Pide reseñas a los contentos y alerta cuando alguien está molesto."]]}
+];
+document.getElementById("svc").innerHTML=SVC.map(b=>`<div class="svc-blk"><div><h2 style="font-size:1.5rem">${esc(b.name)}</h2><p>${esc(b.desc)}</p></div><div class="items">${b.items.map(i=>`<div class="item"><span class="kind ${K[i[0]][0]}">${K[i[0]][1]}</span><b>${esc(i[1])}</b><span>${esc(i[2])}</span></div>`).join("")}</div></div>`).join("");
+
+const WHY=[["check","Aprobación humana","Ningún agente mueve dinero ni publica sin las reglas que tu equipo aprobó."],["list","Todo queda registrado","Cada acción tiene bitácora, lista para tu contador o auditor."],["lock","Datos protegidos","Datos aislados por empresa y tratados según la Ley 29733."],["loop","Sin frenar la operación","Leemos copias de tus sistemas. Tu equipo sigue trabajando mientras construimos."],["code","El sistema es tuyo","Cuentas e infraestructura a nombre de tu empresa."],["coin","Precio cerrado","Cada fase tiene precio fijo y se paga contra entregas funcionando."]];
+document.getElementById("why").innerHTML=WHY.map(w=>`<div class="card"><span class="ic">${svg(w[0])}</span><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join("");
+
+const IND=[
+ {id:"restaurantes",name:"Restaurantes y bares",title:"Cuánto le queda a cada local, cada semana.",pain:["Resultados por local recién al cierre del contador","Platos con cambios que suben el costo y no se cobran","Luz, agua y alquiler que nadie revisa hasta el recibo","Clientes frecuentes que nadie reconoce"],mods:[["Tablero de resultados por local","Ventas, costo primo, gastos, depreciación y utilidad neta."],["Excepciones de InfoRest","Lo que se va en platos modificados y no cobrados."],["Clientes por nivel","Frecuencia, gasto por cabeza y mesa guardada al reservar."],["Planilla desde Buk","Costo de personal y horas por local, sin digitar."],["Reseñas","Pide reseñas a los clientes contentos y alerta las malas."]]},
+ {id:"inmobiliario",name:"Inmobiliario",title:"Del anuncio a la separación, sin leads perdidos.",pain:["Leads caros que nadie sigue a tiempo","Asesores sin control de respuesta","No se sabe qué canal trae ventas"],mods:[["Seguimiento de leads","Avisa qué lead lleva más de 24 horas sin respuesta y de qué asesor es."],["Auditor de asesores","Respuesta, citas ofrecidas y leads abandonados."],["Tablero de embudo","Lead, cita, visita, separación y venta por canal."]]},
+ {id:"clinicas",name:"Clínicas",title:"Tu agenda llena y tus pacientes de vuelta.",pain:["Pacientes que no llegan a la cita","Pacientes que no vuelven al control"],mods:[["Anti inasistencias","Recordatorios y lista de espera."],["Reactivación","Escribe a quien le toca control."]]},
+ {id:"retail",name:"Retail y Gamarra",title:"Ventas, stock y pauta en un solo lugar.",pain:["Ventas anotadas a mano","Stock que no cuadra","Clientes que compran una vez"],mods:[["Tablero de ventas y stock","Qué modelo y talla se vende y cuánto queda."],["Agente de Meta Ads","Presupuesto en lo que sí se vende."],["Recompra","Avisos de nueva colección a quien ya compró."]]},
+ {id:"fondos",name:"Fondos y financieras",title:"Cada pago, cobro y reporte, a tiempo y trazable.",pain:["Conciliación manual de abonos","Reportes al regulador observados","Vencimientos controlados en Excel"],mods:[["Conciliación bancaria","Cruza cada abono con su cuota o deudor."],["Cumplimiento SMV","Reportes automáticos y trazables."],["Calendario de obligaciones","Pagos, cobros y reportes con alerta."]]},
+ {id:"educacion",name:"Educación",title:"Toda consulta de admisión seguida hasta la matrícula.",pain:["Cientos de consultas a la vez","Visitas que no llegan","Pensiones cobradas a mano"],mods:[["Agente de admisión","Costos, becas y requisitos, y agenda la visita."],["Seguimiento de postulantes","Recordatorios por etapa."],["Cobranza","Recordatorios con link de pago."]]}
+];
+const tabs=document.getElementById("tabs"),ip=document.getElementById("ipanel");
+function showInd(id){
+  const d=IND.find(x=>x.id===id)||IND[0];
+  [...tabs.children].forEach(b=>{const on=b.dataset.id===d.id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+  ip.innerHTML=`<div><span class="kick">${esc(d.name)}</span><h3>${esc(d.title)}</h3><ul class="plist">${d.pain.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div><div class="mods">${d.mods.map((m,i)=>`<div class="mod"><span class="n">${i+1}</span><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join("")}</div>`;
+}
+IND.forEach(d=>{const b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.dataset.id=d.id;b.textContent=d.name;b.onclick=()=>showInd(d.id);tabs.appendChild(b)});
+tabs.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const l=[...tabs.children],i=l.indexOf(document.activeElement);if(i<0)return;const n=l[(i+(e.key==="ArrowRight"?1:-1)+l.length)%l.length];n.focus();showInd(n.dataset.id)});
+showInd("restaurantes");
+
+const PAGES=["inicio","servicios","industrias","proyectos","como-trabajamos","contacto"];
+const menu=document.getElementById("menu"),burger=document.getElementById("burger");
+function route(){
+  const h=(location.hash||"#inicio").slice(1),p=PAGES.includes(h)?h:"inicio";
+  PAGES.forEach(x=>document.getElementById("p-"+x).hidden=x!==p);
+  menu.querySelectorAll("a").forEach(a=>{if(a.getAttribute("href")==="#"+p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  menu.classList.remove("open");burger.setAttribute("aria-expanded","false");
+  window.scrollTo(0,0);
+}
+burger.onclick=()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+addEventListener("hashchange",route);route();
+document.querySelectorAll("video").forEach(v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+</script>
+
+</body></html>
