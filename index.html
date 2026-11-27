@@ -333,7 +333,7 @@ i.a{background:var(--acc)}i.b{background:#C9BCEB}
 @media (max-width:760px){.clients2 .cl-logo{height:110px}}
 
 /* tarjetas de servicio con imagen (estilo Cleverit) */
-.svc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .sc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .sc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(27,15,58,.45)}
 .sc-img{aspect-ratio:4/3;background:#1B0F3A;overflow:hidden}
@@ -345,7 +345,7 @@ i.a{background:var(--acc)}i.b{background:#C9BCEB}
 .sc-body p{color:var(--mute);font-size:.95rem}
 .sc-more{margin-top:auto;padding-top:8px;font-weight:600;color:var(--ink);text-decoration:none;font-size:.92rem}
 .sc-more:hover{color:var(--acc)}
-@media (max-width:960px){.svc-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:1060px){.svc-cards{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.svc-cards{grid-template-columns:1fr}}
 /* fila de logos */
 .logos-row{padding-block:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
@@ -356,6 +356,9 @@ i.a{background:var(--acc)}i.b{background:#C9BCEB}
 .lr-word{font:600 .95rem/1.15 var(--f-h);letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--ink);opacity:.8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lr img{filter:grayscale(1) invert(1)}}
 :root[data-theme="dark"] .lr img{filter:grayscale(1) invert(1)}
+.sc-list{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px;font-size:.9rem}
+.sc-list li{padding-left:20px;position:relative}
+.sc-list li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--acc)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -411,7 +414,7 @@ i.a{background:var(--acc)}i.b{background:#C9BCEB}
 
 <section class="sec" id="agentes-sec">
     <div class="wrap">
-      <div class="sec-h"><p class="kick">Soluciones</p><h2>Una solución para cada parte del negocio</h2><p>Cada una trabaja con tus datos y con reglas que define tu equipo. Se activan de a una, empezando por la que más horas te ahorra.</p></div>
+      <div class="sec-h"><p class="kick">Soluciones</p><h2>Una solución para cada desafío</h2><p>Cuatro frentes que se contratan por separado o juntos. Empezamos por el que más horas o plata te ahorra.</p></div>
       <div class="svc-cards" id="svcCards"></div>
     </div>
   </section>
@@ -630,13 +633,11 @@ const K={ia:["","Agente IA"],au:["a","Automatización"],da:["d","Datos"]};
 
 
 const SC=[
-["dash","Dashboards y reportería","Tu tablero gerencial y el reporte del lunes se arman solos, con la data de todos tus sistemas en tiempo real.","Gerencia"],
-["caja","Agente de Caja","Cuadra cada noche caja, POS, Yape/Plin, bancos y apps de delivery, y avisa si alguien pagó de menos.","Administración"],
-["conta","Agente Contable","Registra ventas, compras y bancos cada día con las reglas que aprueba tu contador.","Finanzas"],
-["sunat","Agente Tributario","Concilia el SIRE con tus libros, deja el PLE listo y avisa los vencimientos.","SUNAT"],
-["pauta","Agente de Pauta","Revisa Meta Ads a diario y mueve el presupuesto a lo que trae ventas. Tú apruebas.","Marketing"],
-["erp","ERP flexible","Un solo sistema que junta caja, planilla, compras y gastos, y al que se conectan las apps que ya usas.","Integraciones"]];
-document.getElementById("svcCards").innerHTML=SC.map(s=>`<article class="sc"><div class="sc-img"><img src="media3/${s[0]}.jpg" alt="" loading="lazy"></div><div class="sc-body"><span class="sc-tag">${s[3]}</span><h3>${s[1]}</h3><p>${s[2]}</p><a href="#contacto" class="sc-more">Conversemos →</a></div></article>`).join("");
+["agentes","Agentes de IA","Agentes que hacen el trabajo repetitivo de tu back office todos los días, con reglas que aprueba tu equipo.",["Cierre de caja y conciliación","Contabilidad diaria","SUNAT: SIRE, PLE y vencimientos"]],
+["dashboards","Dashboards y reportería","La data de todos tus sistemas en un tablero gerencial, en tiempo real y desde el celular.",["Resultados por local o área","Reporte automático cada lunes","Alertas cuando algo se sale de lo normal"]],
+["marketing","Meta Ads y marketing","Pauta que se mide en ventas, no en likes, con un agente que la revisa a diario.",["Optimización diaria de Meta Ads","Costo por venta y por cliente","Reseñas y clientes frecuentes"]],
+["erp","ERP e integraciones","Un solo sistema que junta caja, planilla, compras y gastos, conectado a las apps que ya usas.",["InfoRest, Buk, bancos y SUNAT","Activo fijo y gastos del local","Sin cambiar tus sistemas"]]];
+document.getElementById("svcCards").innerHTML=SC.map(s=>`<article class="sc"><div class="sc-img"><img src="media3/${s[0]}.jpg" alt="" loading="lazy"></div><div class="sc-body"><h3>${s[1]}</h3><p>${s[2]}</p><ul class="sc-list">${s[3].map(x=>`<li>${x}</li>`).join("")}</ul><a href="#contacto" class="sc-more">Conversemos →</a></div></article>`).join("");
 const INT=[["reg","InfoRest","POS y ventas"],["users","Buk","Planilla"],["tax","SUNAT","Tributario"],["bank","Bancos","Abonos"],["ads","Meta Ads","Publicidad"],["chat","WhatsApp","Alertas"],["grid","Excel","Reportes"]];
 document.getElementById("integ").innerHTML=INT.map(x=>`<div class="chip"><span class="ci">${svg(x[0])}</span><div style="min-width:0"><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join("");
 
