@@ -1,697 +1,284 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Scale Lab, agencia agéntica en Lima. Dashboards, reportería y agentes de IA para caja, contabilidad, SUNAT y pauta, con la data de tu negocio en tiempo real.">
-<meta property="og:title" content="Scale Lab · Agencia agéntica en Lima"><meta property="og:description" content="Agentes de IA que trabajan para tu empresa. Data en tiempo real, al instante.">
-<meta property="og:image" content="https://scalelabperu.com/media2/lima_expresa.jpg"><link rel="icon" href="favicon.svg">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-</head><body>
-<title>Scale Lab</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale Lab · Agencia agéntica en Lima</title>
+<meta name="description" content="Agencia agéntica en Lima. Diseñamos y operamos agentes de IA para caja, contabilidad, SUNAT, reportes, pauta y atención al cliente, sobre los sistemas que ya usas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: sitio de 6 páginas por hash. Editorial y sobrio: blanco, tinta casi negra, reglas finas, un verde de "números en orden" como único acento, sin íconos ni degradados. */
-:root{
-  --bg:#FBFBF9;--card:#FFFFFF;--ink:#151515;--mute:#62625E;--line:#E4E3DE;
-  --acc:#6D28D9;--acc-soft:#F1EBFF;--band:#1B0F3A;--band-ink:#F4F1FF;--band-mute:#B3A8D6;
-  --ok:#1E7A55;--warn:#B4561B;
-  --f-h:"Schibsted Grotesk",Inter,system-ui,sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121211;--card:#1A1A19;--ink:#F1F0EC;--mute:#A3A29C;--line:#2E2E2B;
-  --acc:#B794FF;--acc-soft:#251A40;--band:#140A2E;--ok:#5DBB93;--warn:#E09A63;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#121211;--card:#1A1A19;--ink:#F1F0EC;--mute:#A3A29C;--line:#2E2E2B;
-  --acc:#B794FF;--acc-soft:#251A40;--band:#140A2E;--ok:#5DBB93;--warn:#E09A63;color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.6}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--card)}
-a{color:inherit}
-h1,h2,h3{font-family:var(--f-h);font-weight:600;line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.4rem,6vw,4.4rem)}
-h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}
-h3{font-size:1.12rem}
-p{margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.sec{padding-block:clamp(56px,8vw,96px)}
-.sec-h{display:grid;gap:10px;margin-bottom:32px;max-width:720px}
-.sec-h p{color:var(--mute);font-size:1.05rem}
-.kick{font-size:.9rem;font-weight:500;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font:600 .95rem var(--f-b);text-decoration:none;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--ink)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-
-/* header */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:24px;padding-block:12px}
-.logo{display:inline-block;text-decoration:none;font:700 1.35rem var(--f-h);letter-spacing:-.05em;color:var(--ink)}
-.logo .dot{color:var(--acc)}
-.logo svg{width:28px;height:34px;flex:none}
-.menu{display:flex;gap:4px;margin-left:auto}
-.menu a{text-decoration:none;font-size:.93rem;color:var(--mute);padding:8px 12px;border-radius:8px}
-.menu a:hover{color:var(--ink);background:var(--bg)}
-.menu a[aria-current="page"]{color:var(--ink);font-weight:600}
-.nav .btn{padding:9px 16px;font-size:.9rem}
-.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);cursor:pointer}
-@media (max-width:920px){
-  .burger{display:block}.nav>.btn{display:none}
-  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(16px,env(safe-area-inset-left,0px)) 16px}
-  .menu.open{display:flex}.menu a{padding:12px}
-}
-
-/* pages */
-.page[hidden]{display:none}
-.page-head{padding-block:clamp(48px,7vw,80px) 8px}
-.page-head p{color:var(--mute);font-size:1.1rem;max-width:62ch;margin-top:14px}
-
+:root{--night:#0A0E1A;--panel:#121932;--line:#232C47;--text:#EEF1FB;--soft:#A3ADC7;--blue:#4C7DF7;--blue2:#8CA8FF;--vio:#A78BFA;--paper:#F6F7FB;--ink:#0C1020;--ink2:#555E78;--rule:#DFE3EE;--grad:linear-gradient(120deg,#4C7DF7,#A78BFA)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--text);font:400 17px/1.55 Inter,Arial,sans-serif}
+h1,h2,h3{font-family:Sora,Arial,sans-serif;letter-spacing:-.03em;line-height:1.06;margin:0}
+h1{font-size:clamp(40px,6.4vw,84px);font-weight:800}
+h2{font-size:clamp(30px,4.2vw,52px);font-weight:700}
+h3{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+p{margin:0}a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:96px 0}
+.eye{font:500 13px 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--blue2);margin-bottom:16px}
+.lede{font-size:19px;color:var(--soft);max-width:660px;margin-top:18px}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{background:#FFF1B8;color:#4A3C00;font-size:14px;padding:8px 20px;text-align:center}
+header{position:sticky;top:0;z-index:9;background:rgba(10,14,26,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{display:inline-flex;align-items:center;font:800 25px Sora,Arial,sans-serif;letter-spacing:-.05em;text-decoration:none;color:var(--text)}
+.logo i{display:inline-block;width:6px;height:27px;margin:0 5px;border-radius:2px;transform:skewX(-16deg);background:linear-gradient(0deg,#4C7DF7,#A78BFA)}
+.logo b{color:var(--blue2);font-weight:800}
+.links{display:flex;gap:26px;font-size:15px;color:var(--soft)}
+.links a{text-decoration:none}.links a:hover{color:var(--text)}
+@media(max-width:900px){.links{display:none}}
+.btn{display:inline-block;background:var(--grad);color:#fff;font:600 15.5px Inter,Arial,sans-serif;text-decoration:none;padding:13px 22px;border-radius:999px;border:0;cursor:pointer}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 1.5px rgba(238,241,251,.55)}
+.btn.sm{padding:10px 18px;font-size:14.5px}
 /* hero */
-.hero{padding-block:clamp(48px,8vw,96px)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.hero p.lead{color:var(--mute);font-size:1.15rem;margin-top:18px;max-width:52ch}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.trust{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:26px;font-size:.88rem;color:var(--mute)}
-.trust span+span::before{content:"·";margin:0 14px;color:var(--line)}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
-
-/* mock panel */
-.mock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
-.mock-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line)}
-.mock-top b{color:var(--ink);font-family:var(--f-h);font-size:.95rem}
-.tagx{font-size:.75rem;font-weight:500;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--mute);white-space:nowrap}
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.kp div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
-.kp span{display:block;font-size:.74rem;color:var(--mute)}
-.kp b{display:block;font:700 1.25rem var(--f-h);font-variant-numeric:tabular-nums}
-.kp i{font-style:normal;font-size:.74rem;font-weight:600}
-.up{color:var(--ok)}.dn{color:var(--warn)}
-.bars{display:flex;align-items:flex-end;gap:6px;height:90px;margin-top:16px;padding-bottom:4px;border-bottom:1px solid var(--line)}
-.bars i{flex:1;background:var(--line);border-radius:2px 2px 0 0}
-.bars i.on{background:var(--acc)}
-.al{margin-top:12px;display:grid;gap:6px}
-.al div{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-.al div::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:var(--warn)}
-.al div.g::before{background:var(--ok)}
-@media (max-width:480px){.kp{grid-template-columns:1fr 1fr}.kp div:last-child{grid-column:1/-1}}
-
-/* strip */
-.strip{border-block:1px solid var(--line);background:var(--card)}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding-block:18px;font-weight:600;color:var(--mute);font-size:.95rem}
-.strip small{font-size:.9rem;font-weight:500;color:var(--mute)}
-
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;padding:120px 0 72px;overflow:hidden;
+ background:radial-gradient(900px 500px at 78% 30%,rgba(167,139,250,.35),transparent 60%),radial-gradient(700px 420px at 15% 80%,rgba(76,125,247,.38),transparent 60%),linear-gradient(180deg,#0A0E1A,#101733)}
+.hero .sky,.hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,.15) 0%,rgba(10,14,26,.45) 50%,rgba(10,14,26,.95) 100%)}
+.hero .w{position:relative;z-index:1}
+.hero .lede{font-size:20px;color:#D5DAEC}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pill{display:inline-block;border:1px solid rgba(238,241,251,.35);border-radius:999px;padding:7px 14px;font:500 13px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px;background:rgba(10,14,26,.4)}
+.marq{border-bottom:1px solid var(--rule);padding:30px 0;background:#fff}
+.marq .w{display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:18px 36px}
+@media(max-width:820px){.marq .w{grid-template-columns:1fr 1fr}.marq small{grid-column:1/-1;text-align:center}}
+.marq small{font:500 12.5px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#6B7390}
+.cl{display:flex;align-items:center;justify-content:center;min-height:56px}
+.cl img{max-height:56px;max-width:100%;object-fit:contain}
+.cl b{font:600 18px Sora,Arial,sans-serif;color:#2A3148;text-align:center}
+.cl.ok b{display:none}
 /* grids */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
-@media (max-width:900px){.g3{grid-template-columns:1fr}}
-@media (max-width:760px){.g2{grid-template-columns:1fr}}
-.card{background:transparent;border:0;border-top:1px solid var(--ink);border-radius:0;padding:20px 0 8px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.card p{color:var(--mute);font-size:.95rem}
-.card ul{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:.94rem}
-.card li{margin:3px 0}
-.card .more{margin-top:auto;padding-top:6px;font-weight:600;color:var(--acc);text-decoration:none;font-size:.93rem}
-.ic{display:none}
-.ic svg{width:21px;height:21px}
-.pain{font:600 2.4rem var(--f-h);letter-spacing:-.03em;color:var(--ink)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+@media(max-width:980px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g3,.g4,.g2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.card p{color:var(--soft);font-size:15.5px;margin-top:8px}
+.card ul{list-style:none;margin:16px 0 0;padding:0;font-size:15px;color:#D5DAEC}
+.card li{padding:5px 0 5px 20px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:2px;background:var(--grad)}
+.num{font:500 13px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--blue2);margin-bottom:14px}
+.agent{position:relative;overflow:hidden}
+.agent .role{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--vio);margin-bottom:10px}
+.agent .st{display:flex;align-items:center;gap:8px;font-size:13px;color:#7FE0B6;margin-top:16px}
+.agent .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ADE9F;box-shadow:0 0 0 4px rgba(74,222,159,.18)}
+/* light */
+.light{background:var(--paper);color:var(--ink)}
+.light .eye{color:#3559D8}.light .lede{color:var(--ink2)}
+.light .card{background:#fff;border-color:var(--rule)}
+.light .card p{color:var(--ink2)}.light .card ul{color:#2A3148}
+.stat{border-top:2px solid var(--ink);padding-top:18px}
+.stat b{font:800 50px/1 Sora,Arial,sans-serif;letter-spacing:-.04em;display:block;margin-bottom:12px}
+.stat p{color:var(--ink2);font-size:16px;margin-top:6px}
+.ind h3{margin-top:14px}
+.ind .ic{width:46px;height:46px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;font:700 18px Sora,Arial,sans-serif;color:#fff}
+.case .tag{display:inline-block;background:#E8EDFE;color:#3559D8;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.case .nums{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;border-top:1px solid var(--rule);padding-top:18px}
+.case .nums b{font:800 27px/1.1 Sora,Arial,sans-serif;letter-spacing:-.03em;display:block}
+.case .nums span{font-size:14px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:880px){.two{grid-template-columns:1fr;gap:28px}}
+.checks{list-style:none;padding:0;margin:22px 0 0}
+.checks li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--line)}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--blue2);font-weight:700}
+.light .checks li{border-color:var(--rule)}.light .checks li::before{color:#3559D8}
+.step{border-top:2px solid var(--blue);padding-top:18px}
+.step small{font:500 12.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2)}
+.step h3{margin:10px 0 8px}.step p{color:var(--soft);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;font-size:15px}
+.chips span i{font-style:normal;color:var(--soft);font-size:13.5px;margin-left:6px}
+details{border-bottom:1px solid var(--rule);padding:18px 0}
+summary{cursor:pointer;font:600 18px Sora,Arial,sans-serif;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:#3559D8;font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink2);margin-top:10px;max-width:760px}
+.band{background:var(--grad);border-radius:28px;padding:56px 44px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+@media(max-width:880px){.band{grid-template-columns:1fr;padding:36px 24px}}
+.band h2{color:#fff}.band .lede{color:#EEF1FB}
+.band ul{list-style:none;padding:0;margin:22px 0 0;font-size:16px}
+.band li{padding:6px 0}
+form{display:grid;gap:12px;background:var(--night);border-radius:20px;padding:22px}
+label{font-size:13.5px;font-weight:600;display:grid;gap:6px;color:#C9D0E6}
+input,select,textarea{font:400 16px Inter,Arial,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#121932;color:var(--text);width:100%}
+textarea{min-height:88px;resize:vertical}
+.out{background:#121932;border:1px solid var(--blue);border-radius:14px;padding:14px 16px;font-size:15px;white-space:pre-wrap;display:none}
+.out.on{display:block}
+.ph{background:#FFF1B8;color:#4A3C00;border-radius:6px;padding:1px 7px;font-size:.92em}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:14.5px;color:var(--soft)}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.mock{background:var(--night);border-radius:22px;padding:20px;color:var(--text);box-shadow:0 30px 60px -30px rgba(12,16,32,.6)}
+.mock .top{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--soft);margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.tile small{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.tile b{font:700 24px Sora,Arial,sans-serif;display:block;margin-top:2px}
+.tile span{font-size:12.5px;color:#7FE0B6}.tile span.r{color:#FF9DB4}
+.al{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.al em{font-style:normal;background:var(--grad);color:#fff;font-weight:600;font-size:12.5px;padding:6px 10px;border-radius:999px;white-space:nowrap}
 
-/* band */
-.band{background:var(--band);color:var(--band-ink)}
-.band .sec-h p,.band p{color:var(--band-mute)}
-.band .kick{color:var(--band-mute)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
-.step{border-top:2px solid #C6F432;padding-top:14px;display:grid;gap:6px;align-content:start}
-.step b{font-family:var(--f-h);font-weight:600;font-size:1.4rem;letter-spacing:-.02em}
-.step .t{font-size:.85rem;color:var(--band-mute)}
-@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.steps{grid-template-columns:1fr}}
+/* pase editorial: menos degradados y menos tarjetas */
+.eye{font:600 15px Inter,Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--blue2)}
+.gt{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--blue2)}
+.btn{background:#fff;color:var(--ink)}
+.btn.ghost{background:none;color:#fff}
+.band{background:#2747C7;border-radius:14px}
+.card{border-radius:12px}
+.kicker{font:600 15px Inter,Arial,sans-serif;color:#D5DAEC;margin-bottom:20px}
+.hero{background:#0A0E1A}
+.card li::before{background:var(--blue)}
+.al em{background:#fff;color:var(--ink)}
+.rows{margin-top:44px;border-top:1px solid var(--line)}
+.rowi{display:grid;grid-template-columns:190px 1fr 170px;gap:28px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rowi .role{font:600 15px Inter,Arial,sans-serif;color:var(--blue2)}
+.rowi h3{font-size:22px}.rowi div p{color:var(--soft);margin-top:6px;max-width:620px}
+.rowi .freq{font-size:14.5px;color:var(--soft);text-align:right}
+@media(max-width:760px){.rowi{grid-template-columns:1fr;gap:6px}.rowi .freq{text-align:left}}
+#servicios .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0}
+.num{font:600 15px Inter,Arial,sans-serif;letter-spacing:0;color:var(--soft)}
+.light .card.ind{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:18px 0 0}
+.ind h3{margin-top:0}
+.step small{font:600 14px Inter,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.marq small{font:600 14px Inter,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.hero .photo{animation:kb 30s ease-in-out infinite alternate;transform-origin:62% 58%}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+@media(prefers-reduced-motion:reduce){.hero .photo{animation:none}}
+.hero{min-height:min(74vh,620px);align-items:center;padding:72px 0 64px}
+.hero .photo{object-position:50% 72%}
+.kicker{margin-bottom:14px}
 
-/* services */
-.svc{display:grid;gap:40px}
-.svc-blk{display:grid;grid-template-columns:280px 1fr;gap:28px}
-.svc-blk>div:first-child p{color:var(--mute);margin-top:8px}
-.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.item{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;display:grid;gap:4px;min-width:0}
-.item b{font-size:1rem}
-.item span{color:var(--mute);font-size:.92rem}
-.kind{justify-self:start;align-self:flex-start;font-size:.8rem;font-weight:500;color:var(--acc)}
-.kind.d{color:var(--mute)}
-.kind.a{color:var(--mute)}
-@media (max-width:860px){.svc-blk{grid-template-columns:1fr}.items{grid-template-columns:1fr}}
-
-/* industrias */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px}
-.tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:9px 16px;font:500 .92rem var(--f-b);cursor:pointer}
-.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ipanel{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px)}
-.ipanel h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-top:8px}
-.plist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;color:var(--mute)}
-.plist li{padding-left:22px;position:relative}
-.plist li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--warn)}
-.mods{display:grid;gap:8px;align-content:start}
-.mod{display:grid;grid-template-columns:30px 1fr;gap:2px 12px;border-top:1px solid var(--line);padding:12px 0}
-.mod .n{grid-row:span 2;width:28px;height:28px;color:var(--mute);display:grid;place-items:center;font:600 .8rem var(--f-h)}
-.mod span{color:var(--mute);font-size:.9rem}
-@media (max-width:860px){.ipanel{grid-template-columns:1fr}}
-
-/* proyectos */
-.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.proj+.proj{margin-top:20px}
-.proj-top{padding:clamp(20px,4vw,36px);display:grid;grid-template-columns:1.2fr .8fr;gap:28px;border-bottom:1px solid var(--line)}
-.proj-top h3{font-size:clamp(1.3rem,2.4vw,1.75rem);margin-top:10px}
-.proj-top p{color:var(--mute);margin-top:10px}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
-.facts div{border:1px solid var(--line);border-radius:10px;padding:12px}
-.facts b{display:block;font:600 1.5rem var(--f-h);letter-spacing:-.02em}
-.facts span{font-size:.82rem;color:var(--mute)}
-.proj-mid{display:grid;grid-template-columns:1fr 1fr}
-.proj-mid>div{padding:clamp(20px,3.5vw,32px)}
-.proj-mid>div+div{border-left:1px solid var(--line)}
-.proj-mid h4{margin:0 0 10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.proj-mid ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.95rem}
-.proj-mid li span{color:var(--mute)}
-@media (max-width:860px){.proj-top,.proj-mid{grid-template-columns:1fr}.proj-mid>div+div{border-left:0;border-top:1px solid var(--line)}}
-
-/* faq */
-.faq{display:grid;gap:10px;max-width:820px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::after{content:"+";color:var(--acc);font-weight:700}
-.faq details[open] summary::after{content:"−"}
-.faq summary::-webkit-details-marker{display:none}
-.faq p{color:var(--mute);margin-top:10px}
-
-/* contacto */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cinfo{display:grid;gap:10px}
-.cinfo div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
-.cinfo span{color:var(--mute)}
-.pending{color:var(--warn);font-weight:600}
-@media (max-width:760px){.contact{grid-template-columns:1fr}}
-
-/* cta final */
-.final{background:var(--band);color:var(--band-ink);border-radius:20px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
-.final p{color:var(--band-mute);margin-top:8px;max-width:52ch}
-.final .btn{background:#C6F432;color:#1B0F3A;border-color:#C6F432}
-
-footer{border-top:1px solid var(--line);background:var(--card);padding-block:32px;font-size:.9rem;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
-
-/* hero con video */
-.hero.vh{position:relative;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:flex-end;padding-block:120px 72px;background:#0d0820;color:#fff}
-.hero.vh .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero.vh::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,8,32,.35) 0%,rgba(13,8,32,.55) 45%,rgba(13,8,32,.92) 100%)}
-.hero.vh .wrap{position:relative;z-index:2;display:block;width:100%}
-.hero.vh .wrap>div{max-width:760px}
-.hero.vh .kick{color:#C9B8FF}
-.hero.vh p.lead{color:rgba(255,255,255,.82)}
-.hero.vh .btn{background:#fff;color:#1B0F3A;border-color:#fff}
-.hero.vh .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
-.hero.vh .trust{color:rgba(255,255,255,.75)}
-/* agentes */
-.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.agent{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.agent-h{display:flex;align-items:center;gap:12px}
-.av{width:44px;height:44px;border-radius:12px;background:var(--band);color:#fff;display:grid;place-items:center;font:700 1rem var(--f-h);letter-spacing:-.04em;flex:none}
-.av i{font-style:normal;color:#C6F432}
-.agent-h b{display:block;font-family:var(--f-h);font-size:1.08rem}
-.agent-h small{color:var(--mute);font-size:.82rem}
-.agent p{color:var(--mute);font-size:.94rem}
-.agent .rep{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:.84rem;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.agent .rep b{color:var(--ink);font-weight:600}
-.live{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--ok);font-weight:600}
-.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-@media (max-width:900px){.agents{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.agents{grid-template-columns:1fr}}
-/* split con foto */
-.split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-.split .vid{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#0d0820}.split video{width:100%;height:100%;object-fit:cover;display:block}
-.lead2{color:var(--mute);font-size:1.05rem;margin-top:14px}
-.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
-.ticks li{padding-left:26px;position:relative}
-.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
-@media (max-width:860px){.split{grid-template-columns:1fr}}
-.card img.ph{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:6px}
-.final{position:relative;overflow:hidden}.final>*{position:relative;z-index:1}.final .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.55}
-
-/* integraciones */
-.integ{background:var(--card);border-bottom:1px solid var(--line);padding-block:28px}
-.integ-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
-.integ-h b{font-family:var(--f-h);font-size:1.05rem}
-.integ-h span{color:var(--mute);font-size:.92rem}
-.integ-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
-.chip{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;background:var(--bg)}
-.chip .ci{width:32px;height:32px;border-radius:8px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;flex:none}
-.chip .ci svg{width:18px;height:18px}
-.chip b{display:block;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chip small{display:block;font-size:.74rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:1100px){.integ-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:640px){.integ-g{grid-template-columns:1fr 1fr}}
-/* avatar de agente con icono */
-.av{background:var(--acc)!important;position:relative}
-.av svg{width:22px;height:22px;color:#fff}
-.av .st{position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:#C6F432;border:2px solid var(--card)}
-
-/* agentes en lista */
-.agents{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 48px!important}
-.agent{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:18px 0!important;display:grid!important;grid-template-columns:44px 1fr;gap:4px 16px!important}
-.agent .agent-h{display:contents}
-.agent .av{grid-row:span 3;width:40px!important;height:40px!important;border-radius:10px!important}
-.agent .agent-h>div{grid-column:2}
-.agent p{grid-column:2}
-.agent .rep{grid-column:2;border:0!important;padding-top:2px!important;margin-top:0!important}
-@media (max-width:760px){.agents{grid-template-columns:1fr!important}}
-/* tablero */
-.dash-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-.dl{margin:22px 0 0;display:grid;gap:14px}
-.dl div{border-top:1px solid var(--line);padding-top:12px}
-.dl dt{font-weight:600}
-.dl dd{margin:2px 0 0;color:var(--mute);font-size:.95rem}
-.dash{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;font-size:.85rem}
-.dash-top{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.dash-top span{color:var(--mute);font-size:.78rem}
-.dash-body{display:grid;grid-template-columns:120px 1fr}
-.dash-nav{display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-right:1px solid var(--line);background:var(--bg)}
-.dash-nav span{padding:7px 10px;border-radius:7px;color:var(--mute)}
-.dash-nav span.on{background:var(--acc-soft);color:var(--acc);font-weight:600}
-.dash-main{padding:14px;display:grid;gap:12px;min-width:0}
-.dk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.dk div{border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-width:0}
-.dk small{display:block;color:var(--mute);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dk b{display:block;font:600 1.05rem var(--f-h);white-space:nowrap}
-.dk em{font-style:normal;font-size:.72rem;font-weight:600}
-.dchart{border:1px solid var(--line);border-radius:9px;padding:10px 12px}
-.dlab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--mute);font-size:.75rem}
-.dlab i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
-i.a{background:var(--acc)}i.b{background:#C9BCEB}
-.bars2{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:120px;margin-top:10px;align-items:end}
-.bars2>div{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:3px;height:100%;align-items:end}
-.bars2 i{display:block;border-radius:3px 3px 0 0}
-.bars2 small{grid-column:1/-1;text-align:center;color:var(--mute);font-size:.7rem}
-.dal{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.dal li{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:8px 10px;color:var(--mute)}
-.dal b{color:var(--ink);margin-right:4px}
-@media (max-width:960px){.dash-wrap{grid-template-columns:1fr}}
-@media (max-width:560px){.dash-body{grid-template-columns:1fr}.dash-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.dk{grid-template-columns:1fr 1fr}}
-
-/* clientes */
-.clients{padding-block:36px;border-bottom:1px solid var(--line)}
-.cl-h{color:var(--mute);font-size:.9rem;margin-bottom:18px}
-.cl-row{display:flex;flex-wrap:wrap;align-items:center;gap:28px 64px}
-.cl-row img{display:block;height:auto;max-width:100%}
-.cl-tri{width:120px}.cl-rey{width:190px}
-.cl-rubro{display:flex;flex-direction:column;border-left:1px solid var(--line);padding-left:24px}
-.cl-rubro b{font:600 1.05rem var(--f-h);letter-spacing:.06em;text-transform:uppercase}
-.cl-rubro small{color:var(--mute);font-size:.8rem}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cl-row img{filter:invert(1)}}
-:root[data-theme="dark"] .cl-row img{filter:invert(1)}
-
-/* clientes v2 */
-.cl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cl-tile{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:2px}
-.cl-logo{height:120px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--bg);margin-bottom:14px}
-.cl-logo img{display:block;max-width:80%;height:auto}
-.cl-word{font:600 1.15rem/1.15 var(--f-h);letter-spacing:.08em;text-transform:uppercase;text-align:center}
-.cl-tile b{font-size:1rem}
-.cl-tile span{color:var(--mute);font-size:.88rem}
-@media (max-width:760px){.cl-grid{grid-template-columns:1fr}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cl-logo img{filter:invert(1)}}
-:root[data-theme="dark"] .cl-logo img{filter:invert(1)}
-
-/* clientes v3: banda oscura */
-.clients2 .cl-grid{gap:0;border-top:1px solid rgba(255,255,255,.14);border-left:1px solid rgba(255,255,255,.14)}
-.clients2 .cl-tile{background:transparent;border:0;border-right:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);border-radius:0;padding:28px 28px 24px}
-.clients2 .cl-logo{background:transparent;height:150px;margin-bottom:18px}
-.clients2 .cl-logo img{filter:invert(1)!important}
-.clients2 .cl-word{color:#fff!important;font-size:1.4rem}
-.clients2 .cl-tile b{color:var(--band-ink)}
-.clients2 .cl-tile span{color:var(--band-mute)}
-.clients2 .cl-tile{transition:background .2s}
-.clients2 .cl-tile:hover{background:rgba(255,255,255,.04)}
-@media (max-width:760px){.clients2 .cl-logo{height:110px}}
-
-/* tarjetas de servicio con imagen (estilo Cleverit) */
-.svc-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.sc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(27,15,58,.45)}
-.sc-img{aspect-ratio:4/3;background:#1B0F3A;overflow:hidden}
-.sc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.sc:hover .sc-img img{transform:scale(1.04)}
-.sc-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.sc-tag{font-size:.8rem;font-weight:600;color:var(--acc)}
-.sc-body h3{font-size:1.2rem}
-.sc-body p{color:var(--mute);font-size:.95rem}
-.sc-more{margin-top:auto;padding-top:8px;font-weight:600;color:var(--ink);text-decoration:none;font-size:.92rem}
-.sc-more:hover{color:var(--acc)}
-@media (max-width:1060px){.svc-cards{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.svc-cards{grid-template-columns:1fr}}
-/* fila de logos */
-.logos-row{padding-block:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
-.lr-h{text-align:center;color:var(--mute);font-size:.95rem;margin-bottom:22px}
-.lr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px 72px}
-.lr img{display:block;height:auto;max-width:100%;opacity:.85;filter:grayscale(1);transition:opacity .2s}
-.lr img:hover{opacity:1}
-.lr-word{font:600 .95rem/1.15 var(--f-h);letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--ink);opacity:.8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lr img{filter:grayscale(1) invert(1)}}
-:root[data-theme="dark"] .lr img{filter:grayscale(1) invert(1)}
-.sc-list{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px;font-size:.9rem}
-.sc-list li{padding-left:20px;position:relative}
-.sc-list li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--acc)}
+/* fondo del inicio mas limpio */
+.hero .photo{object-position:72% 70%;filter:saturate(.7) brightness(.8) contrast(1.05);animation:kb 40s ease-in-out infinite alternate;transform-origin:75% 60%}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+.hero::after{background:linear-gradient(90deg,rgba(10,14,26,.96) 0%,rgba(10,14,26,.86) 42%,rgba(10,14,26,.35) 78%,rgba(10,14,26,.2) 100%),linear-gradient(180deg,rgba(10,14,26,0) 60%,rgba(10,14,26,.9) 100%)}
+.hero h1{max-width:820px}.hero .lede{max-width:600px}
+section{padding:80px 0}
 </style>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <clipPath id="tube"><path d="M8 4V32a7 7 0 0 0 14 0V4z"/></clipPath>
-    <symbol id="mark" viewBox="0 0 30 46">
-      <rect x="0" y="19" width="30" height="30" fill="var(--acc)" clip-path="url(#tube)"/>
-      <path d="M15 25h5M15 31h5M15 37h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-      <path d="M15 10h5M15 15h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <path d="M4 4h22M8 4V32a7 7 0 0 0 14 0V4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="12" cy="13" r="2.2" fill="var(--acc)"/>
-    </symbol>
-  </defs>
-</svg>
-
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#inicio" aria-label="Scale Lab, inicio">scale<span class="dot">.</span>lab</a>
-    <nav class="menu" id="menu" aria-label="Principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#industrias">Industrias</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#como-trabajamos">Cómo trabajamos</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a class="btn" href="#contacto">Agenda un diagnóstico</a>
-    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-  </div>
-</header>
+</head>
+<body>
+<header><div class="w nav">
+<a class="logo" href="#inicio" aria-label="scale lab">scale<i></i><b>lab</b></a>
+<nav class="links" aria-label="Principal"><a href="#que-hacemos">Qué hacemos</a><a href="#servicios">Servicios</a><a href="#industrias">Industrias</a><a href="#casos">Proyectos</a><a href="#proceso">Cómo trabajamos</a></nav>
+<a class="btn sm" href="#contacto">Agenda un diagnóstico</a>
+</div></header>
 
 <main>
-<!-- INICIO -->
-<div class="page" id="p-inicio">
-  <section class="hero vh">
-    <video class="bgv" autoplay muted loop playsinline preload="metadata" poster="media2/lima_expresa.jpg" aria-hidden="true"><source src="media2/lima_expresa.mp4" type="video/mp4"></video>
-    <div class="wrap">
-      <div>
-        <p class="kick">Agencia agéntica · Lima, Perú</p>
-        <h1 style="margin-top:12px">Agentes de IA que trabajan para tu empresa. Tu equipo decide.</h1>
-        <p class="lead">Diseñamos y operamos agentes que arman tus reportes, cuadran caja, contabilizan y atienden clientes todos los días. Tú ves la data de cada local o área en tiempo real, al instante y desde el celular.</p>
-        <div class="cta-row"><a class="btn" href="#contacto">Agenda un diagnóstico</a><a class="btn ghost" href="#agentes-sec">Conoce a los agentes</a></div>
-      </div>
-    </div>
-  </section>
+<div class="hero" id="inicio">
+<svg class="sky" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060A17"/><stop offset=".55" stop-color="#151A45"/><stop offset=".72" stop-color="#3B2C78"/><stop offset=".74" stop-color="#0B1026"/><stop offset="1" stop-color="#070B18"/></linearGradient><radialGradient id="gl" cx=".7" cy=".7" r=".5"><stop offset="0" stop-color="#A78BFA" stop-opacity=".55"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="760" fill="url(#sk)"/><rect width="1440" height="760" fill="url(#gl)"/><circle cx="663" cy="77" r="0.8" fill="#fff" opacity="0.61"/><circle cx="148" cy="274" r="0.6" fill="#fff" opacity="0.45"/><circle cx="118" cy="259" r="0.6" fill="#fff" opacity="0.27"/><circle cx="888" cy="214" r="0.6" fill="#fff" opacity="0.38"/><circle cx="1128" cy="217" r="0.6" fill="#fff" opacity="0.70"/><circle cx="253" cy="114" r="1.1" fill="#fff" opacity="0.60"/><circle cx="126" cy="295" r="1.1" fill="#fff" opacity="0.47"/><circle cx="452" cy="23" r="1.1" fill="#fff" opacity="0.72"/><circle cx="593" cy="214" r="0.6" fill="#fff" opacity="0.55"/><circle cx="1169" cy="157" r="1.1" fill="#fff" opacity="0.70"/><circle cx="370" cy="52" r="1.1" fill="#fff" opacity="0.56"/><circle cx="384" cy="190" r="0.6" fill="#fff" opacity="0.55"/><circle cx="128" cy="288" r="0.6" fill="#fff" opacity="0.59"/><circle cx="1016" cy="272" r="0.8" fill="#fff" opacity="0.68"/><circle cx="953" cy="299" r="0.8" fill="#fff" opacity="0.45"/><circle cx="508" cy="92" r="1.1" fill="#fff" opacity="0.68"/><circle cx="167" cy="294" r="0.8" fill="#fff" opacity="0.54"/><circle cx="703" cy="229" r="0.8" fill="#fff" opacity="0.58"/><circle cx="149" cy="60" r="1.1" fill="#fff" opacity="0.48"/><circle cx="700" cy="77" r="0.8" fill="#fff" opacity="0.48"/><circle cx="1368" cy="39" r="1.1" fill="#fff" opacity="0.57"/><circle cx="642" cy="174" r="1.1" fill="#fff" opacity="0.44"/><circle cx="1017" cy="296" r="0.8" fill="#fff" opacity="0.29"/><circle cx="191" cy="138" r="0.8" fill="#fff" opacity="0.63"/><circle cx="133" cy="31" r="1.1" fill="#fff" opacity="0.64"/><circle cx="1325" cy="295" r="1.1" fill="#fff" opacity="0.70"/><circle cx="582" cy="197" r="1.1" fill="#fff" opacity="0.44"/><circle cx="945" cy="181" r="0.6" fill="#fff" opacity="0.59"/><circle cx="1011" cy="30" r="0.6" fill="#fff" opacity="0.67"/><circle cx="264" cy="126" r="0.8" fill="#fff" opacity="0.47"/><circle cx="1016" cy="41" r="0.6" fill="#fff" opacity="0.50"/><circle cx="1125" cy="142" r="0.6" fill="#fff" opacity="0.70"/><circle cx="1126" cy="142" r="1.1" fill="#fff" opacity="0.48"/><circle cx="734" cy="194" r="0.6" fill="#fff" opacity="0.33"/><circle cx="360" cy="77" r="0.6" fill="#fff" opacity="0.61"/><circle cx="24" cy="248" r="1.1" fill="#fff" opacity="0.35"/><circle cx="577" cy="2" r="0.6" fill="#fff" opacity="0.48"/><circle cx="756" cy="312" r="1.1" fill="#fff" opacity="0.43"/><circle cx="257" cy="263" r="1.1" fill="#fff" opacity="0.61"/><circle cx="110" cy="233" r="1.1" fill="#fff" opacity="0.69"/><circle cx="803" cy="203" r="0.8" fill="#fff" opacity="0.47"/><circle cx="986" cy="324" r="0.8" fill="#fff" opacity="0.28"/><circle cx="137" cy="106" r="0.8" fill="#fff" opacity="0.34"/><circle cx="696" cy="307" r="0.6" fill="#fff" opacity="0.31"/><circle cx="1160" cy="77" r="1.1" fill="#fff" opacity="0.31"/><circle cx="744" cy="314" r="0.6" fill="#fff" opacity="0.29"/><circle cx="425" cy="314" r="0.8" fill="#fff" opacity="0.33"/><circle cx="516" cy="177" r="1.1" fill="#fff" opacity="0.45"/><circle cx="251" cy="59" r="0.8" fill="#fff" opacity="0.80"/><circle cx="954" cy="245" r="0.8" fill="#fff" opacity="0.42"/><circle cx="295" cy="52" r="1.1" fill="#fff" opacity="0.44"/><circle cx="542" cy="245" r="1.1" fill="#fff" opacity="0.34"/><circle cx="47" cy="105" r="1.1" fill="#fff" opacity="0.45"/><circle cx="1413" cy="278" r="0.6" fill="#fff" opacity="0.67"/><circle cx="610" cy="329" r="0.6" fill="#fff" opacity="0.63"/><circle cx="534" cy="265" r="0.8" fill="#fff" opacity="0.75"/><circle cx="728" cy="114" r="1.1" fill="#fff" opacity="0.55"/><circle cx="1029" cy="168" r="1.1" fill="#fff" opacity="0.37"/><circle cx="399" cy="122" r="0.8" fill="#fff" opacity="0.66"/><circle cx="464" cy="102" r="1.1" fill="#fff" opacity="0.52"/><circle cx="59" cy="14" r="0.8" fill="#fff" opacity="0.51"/><circle cx="396" cy="309" r="0.8" fill="#fff" opacity="0.50"/><circle cx="715" cy="186" r="0.6" fill="#fff" opacity="0.37"/><circle cx="464" cy="240" r="0.6" fill="#fff" opacity="0.44"/><circle cx="988" cy="319" r="1.1" fill="#fff" opacity="0.71"/><circle cx="981" cy="176" r="1.1" fill="#fff" opacity="0.30"/><circle cx="1352" cy="61" r="0.8" fill="#fff" opacity="0.68"/><circle cx="408" cy="244" r="0.6" fill="#fff" opacity="0.49"/><circle cx="1302" cy="170" r="0.6" fill="#fff" opacity="0.69"/><circle cx="810" cy="237" r="0.8" fill="#fff" opacity="0.66"/><rect x="-10" y="402" width="31" height="132" fill="#141A3F"/><rect x="-5" y="410" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="13" y="434" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="13" y="446" width="4" height="5" fill="#FFD58A" opacity="0.67"/><rect x="-5" y="494" width="4" height="5" fill="#FFE9BF" opacity="0.90"/><rect x="-5" y="518" width="4" height="5" fill="#FFD58A" opacity="0.71"/><rect x="4" y="518" width="4" height="5" fill="#8CA8FF" opacity="0.84"/><rect x="27" y="472" width="35" height="62" fill="#141A3F"/><rect x="32" y="480" width="4" height="5" fill="#FFD58A" opacity="0.73"/><rect x="50" y="492" width="4" height="5" fill="#FFD58A" opacity="0.57"/><rect x="65" y="416" width="46" height="118" fill="#141A3F"/><rect x="88" y="484" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="88" y="496" width="4" height="5" fill="#8CA8FF" opacity="0.56"/><rect x="112" y="454" width="48" height="80" fill="#141A3F"/><rect x="117" y="462" width="4" height="5" fill="#FFE9BF" opacity="0.46"/><rect x="144" y="462" width="4" height="5" fill="#FFE9BF" opacity="0.71"/><rect x="126" y="474" width="4" height="5" fill="#FFD58A" opacity="0.94"/><rect x="135" y="474" width="4" height="5" fill="#FFE9BF" opacity="0.59"/><rect x="117" y="522" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="126" y="522" width="4" height="5" fill="#FFD58A" opacity="0.48"/><rect x="164" y="460" width="52" height="74" fill="#141A3F"/><rect x="178" y="468" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="205" y="492" width="4" height="5" fill="#FFD58A" opacity="0.82"/><rect x="205" y="504" width="4" height="5" fill="#8CA8FF" opacity="0.78"/><rect x="217" y="469" width="47" height="65" fill="#141A3F"/><rect x="222" y="489" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="258" y="489" width="4" height="5" fill="#8CA8FF" opacity="0.89"/><rect x="222" y="513" width="4" height="5" fill="#8CA8FF" opacity="0.45"/><rect x="222" y="525" width="4" height="5" fill="#FFE9BF" opacity="0.56"/><rect x="249" y="525" width="4" height="5" fill="#FFE9BF" opacity="0.70"/><rect x="268" y="483" width="26" height="51" fill="#141A3F"/><rect x="282" y="491" width="4" height="5" fill="#8CA8FF" opacity="0.74"/><rect x="282" y="515" width="4" height="5" fill="#FFD58A" opacity="0.78"/><rect x="297" y="453" width="74" height="81" fill="#141A3F"/><rect x="338" y="461" width="4" height="5" fill="#8CA8FF" opacity="0.82"/><rect x="356" y="461" width="4" height="5" fill="#FFD58A" opacity="0.86"/><rect x="338" y="473" width="4" height="5" fill="#FFD58A" opacity="0.77"/><rect x="302" y="485" width="4" height="5" fill="#FFD58A" opacity="0.76"/><rect x="329" y="485" width="4" height="5" fill="#FFD58A" opacity="0.82"/><rect x="365" y="485" width="4" height="5" fill="#8CA8FF" opacity="0.58"/><rect x="302" y="497" width="4" height="5" fill="#FFE9BF" opacity="0.57"/><rect x="356" y="497" width="4" height="5" fill="#FFE9BF" opacity="0.83"/><rect x="311" y="509" width="4" height="5" fill="#FFD58A" opacity="0.62"/><rect x="347" y="509" width="4" height="5" fill="#8CA8FF" opacity="0.48"/><rect x="356" y="521" width="4" height="5" fill="#FFD58A" opacity="0.61"/><rect x="365" y="521" width="4" height="5" fill="#8CA8FF" opacity="0.46"/><rect x="374" y="390" width="30" height="144" fill="#141A3F"/><rect x="379" y="422" width="4" height="5" fill="#FFD58A" opacity="0.52"/><rect x="379" y="434" width="4" height="5" fill="#FFE9BF" opacity="0.89"/><rect x="397" y="446" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="397" y="470" width="4" height="5" fill="#FFE9BF" opacity="0.45"/><rect x="397" y="482" width="4" height="5" fill="#FFD58A" opacity="0.81"/><rect x="404" y="481" width="43" height="53" fill="#141A3F"/><rect x="409" y="489" width="4" height="5" fill="#FFE9BF" opacity="0.77"/><rect x="418" y="489" width="4" height="5" fill="#FFE9BF" opacity="0.67"/><rect x="427" y="501" width="4" height="5" fill="#8CA8FF" opacity="0.91"/><rect x="427" y="513" width="4" height="5" fill="#8CA8FF" opacity="0.68"/><rect x="427" y="525" width="4" height="5" fill="#FFD58A" opacity="0.54"/><rect x="449" y="462" width="45" height="72" fill="#141A3F"/><rect x="454" y="518" width="4" height="5" fill="#FFD58A" opacity="0.57"/><rect x="496" y="391" width="42" height="143" fill="#141A3F"/><rect x="501" y="423" width="4" height="5" fill="#FFE9BF" opacity="0.74"/><rect x="519" y="435" width="4" height="5" fill="#FFD58A" opacity="0.64"/><rect x="501" y="459" width="4" height="5" fill="#8CA8FF" opacity="0.80"/><rect x="501" y="471" width="4" height="5" fill="#8CA8FF" opacity="0.92"/><rect x="528" y="483" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="510" y="507" width="4" height="5" fill="#FFD58A" opacity="0.57"/><rect x="510" y="519" width="4" height="5" fill="#FFE9BF" opacity="0.71"/><rect x="538" y="456" width="30" height="78" fill="#141A3F"/><rect x="561" y="476" width="4" height="5" fill="#FFE9BF" opacity="0.95"/><rect x="543" y="512" width="4" height="5" fill="#8CA8FF" opacity="0.80"/><rect x="561" y="512" width="4" height="5" fill="#8CA8FF" opacity="0.89"/><rect x="552" y="524" width="4" height="5" fill="#FFD58A" opacity="0.78"/><rect x="569" y="490" width="57" height="44" fill="#141A3F"/><rect x="610" y="498" width="4" height="5" fill="#FFE9BF" opacity="0.82"/><rect x="629" y="487" width="68" height="47" fill="#141A3F"/><rect x="643" y="495" width="4" height="5" fill="#8CA8FF" opacity="0.48"/><rect x="652" y="495" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="643" y="507" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="688" y="507" width="4" height="5" fill="#8CA8FF" opacity="0.87"/><rect x="652" y="519" width="4" height="5" fill="#FFD58A" opacity="0.59"/><rect x="679" y="519" width="4" height="5" fill="#FFD58A" opacity="0.64"/><rect x="699" y="483" width="53" height="51" fill="#141A3F"/><rect x="704" y="491" width="4" height="5" fill="#8CA8FF" opacity="0.55"/><rect x="731" y="515" width="4" height="5" fill="#FFD58A" opacity="0.82"/><rect x="757" y="454" width="70" height="80" fill="#141A3F"/><rect x="816" y="462" width="4" height="5" fill="#FFD58A" opacity="0.50"/><rect x="816" y="474" width="4" height="5" fill="#8CA8FF" opacity="0.54"/><rect x="780" y="498" width="4" height="5" fill="#FFD58A" opacity="0.65"/><rect x="789" y="498" width="4" height="5" fill="#8CA8FF" opacity="0.48"/><rect x="798" y="498" width="4" height="5" fill="#FFE9BF" opacity="0.53"/><rect x="816" y="498" width="4" height="5" fill="#FFD58A" opacity="0.58"/><rect x="762" y="510" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="798" y="510" width="4" height="5" fill="#8CA8FF" opacity="0.76"/><rect x="780" y="522" width="4" height="5" fill="#FFE9BF" opacity="0.60"/><rect x="828" y="463" width="37" height="71" fill="#141A3F"/><rect x="842" y="483" width="4" height="5" fill="#FFE9BF" opacity="0.95"/><rect x="842" y="507" width="4" height="5" fill="#8CA8FF" opacity="0.89"/><rect x="866" y="488" width="33" height="46" fill="#141A3F"/><rect x="899" y="413" width="32" height="121" fill="#141A3F"/><rect x="913" y="433" width="4" height="5" fill="#FFD58A" opacity="0.95"/><rect x="922" y="433" width="4" height="5" fill="#FFD58A" opacity="0.86"/><rect x="913" y="457" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="904" y="469" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="922" y="469" width="4" height="5" fill="#FFD58A" opacity="0.78"/><rect x="922" y="493" width="4" height="5" fill="#FFE9BF" opacity="0.66"/><rect x="904" y="505" width="4" height="5" fill="#FFE9BF" opacity="0.77"/><rect x="922" y="517" width="4" height="5" fill="#FFD58A" opacity="0.86"/><rect x="934" y="448" width="62" height="86" fill="#141A3F"/><rect x="957" y="456" width="4" height="5" fill="#FFD58A" opacity="0.77"/><rect x="975" y="456" width="4" height="5" fill="#FFE9BF" opacity="0.82"/><rect x="966" y="468" width="4" height="5" fill="#8CA8FF" opacity="0.70"/><rect x="948" y="480" width="4" height="5" fill="#FFD58A" opacity="0.94"/><rect x="966" y="480" width="4" height="5" fill="#8CA8FF" opacity="0.49"/><rect x="957" y="504" width="4" height="5" fill="#FFD58A" opacity="0.64"/><rect x="966" y="504" width="4" height="5" fill="#FFD58A" opacity="0.94"/><rect x="999" y="386" width="61" height="148" fill="#141A3F"/><rect x="1022" y="406" width="4" height="5" fill="#8CA8FF" opacity="0.68"/><rect x="1031" y="418" width="4" height="5" fill="#FFE9BF" opacity="0.67"/><rect x="1040" y="418" width="4" height="5" fill="#8CA8FF" opacity="0.70"/><rect x="1004" y="430" width="4" height="5" fill="#FFD58A" opacity="0.49"/><rect x="1040" y="430" width="4" height="5" fill="#8CA8FF" opacity="0.78"/><rect x="1004" y="442" width="4" height="5" fill="#FFD58A" opacity="0.95"/><rect x="1049" y="454" width="4" height="5" fill="#FFE9BF" opacity="0.76"/><rect x="1031" y="502" width="4" height="5" fill="#FFE9BF" opacity="0.93"/><rect x="1031" y="526" width="4" height="5" fill="#FFE9BF" opacity="0.83"/><rect x="1065" y="457" width="29" height="77" fill="#141A3F"/><rect x="1079" y="489" width="4" height="5" fill="#FFD58A" opacity="0.56"/><rect x="1070" y="513" width="4" height="5" fill="#8CA8FF" opacity="0.56"/><rect x="1088" y="513" width="4" height="5" fill="#FFD58A" opacity="0.73"/><rect x="1097" y="456" width="63" height="78" fill="#141A3F"/><rect x="1138" y="464" width="4" height="5" fill="#FFD58A" opacity="0.80"/><rect x="1102" y="476" width="4" height="5" fill="#FFD58A" opacity="0.89"/><rect x="1138" y="476" width="4" height="5" fill="#FFE9BF" opacity="0.75"/><rect x="1138" y="488" width="4" height="5" fill="#FFD58A" opacity="0.72"/><rect x="1111" y="500" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="1138" y="500" width="4" height="5" fill="#FFD58A" opacity="0.71"/><rect x="1138" y="512" width="4" height="5" fill="#FFD58A" opacity="0.95"/><rect x="1147" y="524" width="4" height="5" fill="#8CA8FF" opacity="0.54"/><rect x="1160" y="465" width="42" height="69" fill="#141A3F"/><rect x="1174" y="473" width="4" height="5" fill="#FFE9BF" opacity="0.81"/><rect x="1165" y="509" width="4" height="5" fill="#FFE9BF" opacity="0.90"/><rect x="1192" y="509" width="4" height="5" fill="#FFE9BF" opacity="0.55"/><rect x="1207" y="387" width="68" height="147" fill="#141A3F"/><rect x="1248" y="407" width="4" height="5" fill="#FFD58A" opacity="0.52"/><rect x="1257" y="407" width="4" height="5" fill="#FFD58A" opacity="0.76"/><rect x="1230" y="419" width="4" height="5" fill="#FFD58A" opacity="0.80"/><rect x="1266" y="419" width="4" height="5" fill="#FFE9BF" opacity="0.55"/><rect x="1230" y="443" width="4" height="5" fill="#FFD58A" opacity="0.86"/><rect x="1257" y="443" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="1257" y="455" width="4" height="5" fill="#FFE9BF" opacity="0.91"/><rect x="1257" y="467" width="4" height="5" fill="#FFD58A" opacity="0.62"/><rect x="1239" y="479" width="4" height="5" fill="#FFE9BF" opacity="0.54"/><rect x="1248" y="479" width="4" height="5" fill="#FFD58A" opacity="0.59"/><rect x="1266" y="479" width="4" height="5" fill="#FFE9BF" opacity="0.70"/><rect x="1257" y="503" width="4" height="5" fill="#FFD58A" opacity="0.70"/><rect x="1221" y="515" width="4" height="5" fill="#FFE9BF" opacity="0.63"/><rect x="1257" y="515" width="4" height="5" fill="#FFD58A" opacity="0.64"/><rect x="1266" y="527" width="4" height="5" fill="#FFD58A" opacity="0.62"/><rect x="1277" y="475" width="59" height="59" fill="#141A3F"/><rect x="1341" y="473" width="32" height="61" fill="#141A3F"/><rect x="1355" y="481" width="4" height="5" fill="#8CA8FF" opacity="0.53"/><rect x="1364" y="481" width="4" height="5" fill="#FFE9BF" opacity="0.82"/><rect x="1346" y="505" width="4" height="5" fill="#FFD58A" opacity="0.89"/><rect x="1364" y="505" width="4" height="5" fill="#8CA8FF" opacity="0.80"/><rect x="1374" y="417" width="42" height="117" fill="#141A3F"/><rect x="1388" y="425" width="4" height="5" fill="#FFD58A" opacity="0.90"/><rect x="1388" y="473" width="4" height="5" fill="#8CA8FF" opacity="0.57"/><rect x="1379" y="485" width="4" height="5" fill="#8CA8FF" opacity="0.69"/><rect x="1388" y="485" width="4" height="5" fill="#8CA8FF" opacity="0.71"/><rect x="1397" y="497" width="4" height="5" fill="#8CA8FF" opacity="0.90"/><rect x="1406" y="497" width="4" height="5" fill="#FFE9BF" opacity="0.72"/><rect x="1379" y="521" width="4" height="5" fill="#8CA8FF" opacity="0.72"/><rect x="1422" y="428" width="49" height="106" fill="#141A3F"/><rect x="1445" y="460" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="1427" y="496" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="1454" y="520" width="4" height="5" fill="#8CA8FF" opacity="0.63"/><rect x="-10" y="374" width="71" height="166" fill="#0C1130"/><rect x="31" y="393" width="4" height="5" fill="#FFE9BF" opacity="0.53"/><rect x="-5" y="404" width="4" height="5" fill="#FFE9BF" opacity="0.84"/><rect x="4" y="404" width="4" height="5" fill="#FFE9BF" opacity="0.77"/><rect x="13" y="404" width="4" height="5" fill="#FFD58A" opacity="0.55"/><rect x="22" y="404" width="4" height="5" fill="#FFE9BF" opacity="0.58"/><rect x="31" y="404" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="40" y="404" width="4" height="5" fill="#8CA8FF" opacity="0.62"/><rect x="49" y="404" width="4" height="5" fill="#8CA8FF" opacity="0.85"/><rect x="-5" y="415" width="4" height="5" fill="#FFD58A" opacity="0.78"/><rect x="31" y="415" width="4" height="5" fill="#FFD58A" opacity="0.72"/><rect x="22" y="426" width="4" height="5" fill="#FFD58A" opacity="0.69"/><rect x="13" y="437" width="4" height="5" fill="#FFD58A" opacity="0.53"/><rect x="31" y="448" width="4" height="5" fill="#FFE9BF" opacity="0.77"/><rect x="40" y="448" width="4" height="5" fill="#FFD58A" opacity="0.79"/><rect x="40" y="459" width="4" height="5" fill="#8CA8FF" opacity="0.76"/><rect x="40" y="470" width="4" height="5" fill="#8CA8FF" opacity="0.62"/><rect x="-5" y="481" width="4" height="5" fill="#FFE9BF" opacity="0.60"/><rect x="4" y="503" width="4" height="5" fill="#8CA8FF" opacity="0.72"/><rect x="13" y="503" width="4" height="5" fill="#FFE9BF" opacity="0.50"/><rect x="22" y="503" width="4" height="5" fill="#8CA8FF" opacity="0.75"/><rect x="49" y="514" width="4" height="5" fill="#8CA8FF" opacity="0.76"/><rect x="-5" y="525" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="13" y="525" width="4" height="5" fill="#FFD58A" opacity="0.63"/><rect x="63" y="363" width="37" height="177" fill="#0C1130"/><rect x="68" y="371" width="4" height="5" fill="#FFD58A" opacity="0.67"/><rect x="68" y="382" width="4" height="5" fill="#FFD58A" opacity="0.86"/><rect x="86" y="393" width="4" height="5" fill="#8CA8FF" opacity="0.75"/><rect x="86" y="404" width="4" height="5" fill="#8CA8FF" opacity="0.72"/><rect x="68" y="415" width="4" height="5" fill="#8CA8FF" opacity="0.56"/><rect x="77" y="415" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="86" y="415" width="4" height="5" fill="#FFD58A" opacity="0.94"/><rect x="77" y="426" width="4" height="5" fill="#FFD58A" opacity="0.51"/><rect x="86" y="426" width="4" height="5" fill="#FFD58A" opacity="0.68"/><rect x="86" y="448" width="4" height="5" fill="#FFD58A" opacity="0.60"/><rect x="86" y="470" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="68" y="481" width="4" height="5" fill="#FFD58A" opacity="0.64"/><rect x="77" y="514" width="4" height="5" fill="#FFD58A" opacity="0.63"/><rect x="106" y="401" width="54" height="139" fill="#0C1130"/><rect x="138" y="409" width="4" height="5" fill="#FFE9BF" opacity="0.88"/><rect x="111" y="420" width="4" height="5" fill="#FFD58A" opacity="0.75"/><rect x="111" y="442" width="4" height="5" fill="#FFE9BF" opacity="0.58"/><rect x="120" y="442" width="4" height="5" fill="#FFD58A" opacity="0.59"/><rect x="129" y="442" width="4" height="5" fill="#FFD58A" opacity="0.59"/><rect x="138" y="453" width="4" height="5" fill="#8CA8FF" opacity="0.85"/><rect x="147" y="453" width="4" height="5" fill="#FFD58A" opacity="0.60"/><rect x="111" y="464" width="4" height="5" fill="#8CA8FF" opacity="0.68"/><rect x="120" y="464" width="4" height="5" fill="#FFE9BF" opacity="0.74"/><rect x="129" y="464" width="4" height="5" fill="#8CA8FF" opacity="0.68"/><rect x="138" y="464" width="4" height="5" fill="#FFE9BF" opacity="0.84"/><rect x="147" y="464" width="4" height="5" fill="#FFE9BF" opacity="0.89"/><rect x="138" y="475" width="4" height="5" fill="#FFD58A" opacity="0.50"/><rect x="120" y="508" width="4" height="5" fill="#FFE9BF" opacity="0.75"/><rect x="147" y="508" width="4" height="5" fill="#FFD58A" opacity="0.55"/><rect x="138" y="519" width="4" height="5" fill="#FFE9BF" opacity="0.66"/><rect x="147" y="530" width="4" height="5" fill="#FFD58A" opacity="0.95"/><rect x="163" y="463" width="31" height="77" fill="#0C1130"/><rect x="168" y="471" width="4" height="5" fill="#FFE9BF" opacity="0.89"/><rect x="177" y="482" width="4" height="5" fill="#8CA8FF" opacity="0.91"/><rect x="168" y="493" width="4" height="5" fill="#FFE9BF" opacity="0.73"/><rect x="168" y="515" width="4" height="5" fill="#FFD58A" opacity="0.95"/><rect x="177" y="515" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="168" y="526" width="4" height="5" fill="#FFD58A" opacity="0.87"/><rect x="177" y="526" width="4" height="5" fill="#8CA8FF" opacity="0.48"/><rect x="186" y="526" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="199" y="394" width="73" height="146" fill="#0C1130"/><rect x="213" y="424" width="4" height="5" fill="#FFD58A" opacity="0.49"/><rect x="222" y="435" width="4" height="5" fill="#FFD58A" opacity="0.68"/><rect x="204" y="446" width="4" height="5" fill="#FFD58A" opacity="0.82"/><rect x="213" y="446" width="4" height="5" fill="#8CA8FF" opacity="0.73"/><rect x="222" y="446" width="4" height="5" fill="#FFD58A" opacity="0.58"/><rect x="240" y="446" width="4" height="5" fill="#FFE9BF" opacity="0.74"/><rect x="213" y="457" width="4" height="5" fill="#8CA8FF" opacity="0.90"/><rect x="222" y="457" width="4" height="5" fill="#FFD58A" opacity="0.77"/><rect x="204" y="468" width="4" height="5" fill="#FFD58A" opacity="0.94"/><rect x="231" y="468" width="4" height="5" fill="#FFD58A" opacity="0.50"/><rect x="258" y="468" width="4" height="5" fill="#FFE9BF" opacity="0.52"/><rect x="222" y="490" width="4" height="5" fill="#8CA8FF" opacity="0.56"/><rect x="240" y="490" width="4" height="5" fill="#FFD58A" opacity="0.71"/><rect x="249" y="490" width="4" height="5" fill="#FFD58A" opacity="0.55"/><rect x="258" y="490" width="4" height="5" fill="#FFD58A" opacity="0.89"/><rect x="222" y="501" width="4" height="5" fill="#FFD58A" opacity="0.76"/><rect x="258" y="501" width="4" height="5" fill="#FFD58A" opacity="0.80"/><rect x="213" y="523" width="4" height="5" fill="#8CA8FF" opacity="0.91"/><rect x="249" y="523" width="4" height="5" fill="#FFE9BF" opacity="0.47"/><rect x="276" y="469" width="64" height="71" fill="#0C1130"/><rect x="308" y="477" width="4" height="5" fill="#FFE9BF" opacity="0.81"/><rect x="317" y="488" width="4" height="5" fill="#FFD58A" opacity="0.93"/><rect x="308" y="499" width="4" height="5" fill="#FFD58A" opacity="0.56"/><rect x="317" y="499" width="4" height="5" fill="#FFD58A" opacity="0.61"/><rect x="290" y="510" width="4" height="5" fill="#FFD58A" opacity="0.58"/><rect x="326" y="510" width="4" height="5" fill="#8CA8FF" opacity="0.50"/><rect x="299" y="521" width="4" height="5" fill="#FFD58A" opacity="0.68"/><rect x="326" y="521" width="4" height="5" fill="#FFD58A" opacity="0.65"/><rect x="281" y="532" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="290" y="532" width="4" height="5" fill="#8CA8FF" opacity="0.82"/><rect x="299" y="532" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="344" y="369" width="28" height="171" fill="#0C1130"/><rect x="358" y="377" width="4" height="5" fill="#FFE9BF" opacity="0.62"/><rect x="349" y="432" width="4" height="5" fill="#FFD58A" opacity="0.93"/><rect x="358" y="465" width="4" height="5" fill="#8CA8FF" opacity="0.55"/><rect x="358" y="476" width="4" height="5" fill="#8CA8FF" opacity="0.93"/><rect x="349" y="520" width="4" height="5" fill="#FFE9BF" opacity="0.91"/><rect x="372" y="445" width="65" height="95" fill="#0C1130"/><rect x="377" y="464" width="4" height="5" fill="#FFE9BF" opacity="0.49"/><rect x="377" y="486" width="4" height="5" fill="#8CA8FF" opacity="0.55"/><rect x="386" y="497" width="4" height="5" fill="#8CA8FF" opacity="0.93"/><rect x="413" y="497" width="4" height="5" fill="#FFD58A" opacity="0.61"/><rect x="386" y="508" width="4" height="5" fill="#FFD58A" opacity="0.84"/><rect x="395" y="508" width="4" height="5" fill="#FFD58A" opacity="0.75"/><rect x="386" y="530" width="4" height="5" fill="#FFD58A" opacity="0.76"/><rect x="443" y="402" width="56" height="138" fill="#0C1130"/><rect x="475" y="410" width="4" height="5" fill="#FFD58A" opacity="0.45"/><rect x="466" y="454" width="4" height="5" fill="#FFE9BF" opacity="0.85"/><rect x="493" y="454" width="4" height="5" fill="#FFE9BF" opacity="0.61"/><rect x="475" y="465" width="4" height="5" fill="#8CA8FF" opacity="0.90"/><rect x="493" y="465" width="4" height="5" fill="#FFE9BF" opacity="0.73"/><rect x="475" y="498" width="4" height="5" fill="#FFE9BF" opacity="0.70"/><rect x="448" y="509" width="4" height="5" fill="#FFD58A" opacity="0.93"/><rect x="466" y="520" width="4" height="5" fill="#FFE9BF" opacity="0.63"/><rect x="475" y="520" width="4" height="5" fill="#FFE9BF" opacity="0.71"/><rect x="484" y="520" width="4" height="5" fill="#FFE9BF" opacity="0.79"/><rect x="475" y="531" width="4" height="5" fill="#FFE9BF" opacity="0.86"/><rect x="484" y="531" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="493" y="531" width="4" height="5" fill="#FFD58A" opacity="0.63"/><rect x="504" y="285" width="66" height="255" fill="#0C1130"/><rect x="509" y="293" width="4" height="5" fill="#8CA8FF" opacity="0.46"/><rect x="518" y="293" width="4" height="5" fill="#FFD58A" opacity="0.91"/><rect x="536" y="293" width="4" height="5" fill="#FFD58A" opacity="0.78"/><rect x="545" y="293" width="4" height="5" fill="#8CA8FF" opacity="0.83"/><rect x="527" y="304" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="536" y="304" width="4" height="5" fill="#FFD58A" opacity="0.71"/><rect x="554" y="304" width="4" height="5" fill="#FFD58A" opacity="0.54"/><rect x="536" y="315" width="4" height="5" fill="#FFD58A" opacity="0.79"/><rect x="554" y="315" width="4" height="5" fill="#FFD58A" opacity="0.63"/><rect x="563" y="315" width="4" height="5" fill="#FFE9BF" opacity="0.76"/><rect x="527" y="326" width="4" height="5" fill="#FFD58A" opacity="0.67"/><rect x="545" y="326" width="4" height="5" fill="#8CA8FF" opacity="0.74"/><rect x="527" y="337" width="4" height="5" fill="#FFD58A" opacity="0.61"/><rect x="563" y="348" width="4" height="5" fill="#FFE9BF" opacity="0.65"/><rect x="518" y="359" width="4" height="5" fill="#FFD58A" opacity="0.49"/><rect x="527" y="359" width="4" height="5" fill="#8CA8FF" opacity="0.54"/><rect x="563" y="359" width="4" height="5" fill="#8CA8FF" opacity="0.62"/><rect x="536" y="381" width="4" height="5" fill="#FFD58A" opacity="0.57"/><rect x="545" y="381" width="4" height="5" fill="#FFD58A" opacity="0.58"/><rect x="563" y="381" width="4" height="5" fill="#8CA8FF" opacity="0.68"/><rect x="536" y="392" width="4" height="5" fill="#8CA8FF" opacity="0.64"/><rect x="554" y="392" width="4" height="5" fill="#8CA8FF" opacity="0.70"/><rect x="563" y="392" width="4" height="5" fill="#8CA8FF" opacity="0.79"/><rect x="518" y="414" width="4" height="5" fill="#FFD58A" opacity="0.79"/><rect x="527" y="414" width="4" height="5" fill="#FFE9BF" opacity="0.82"/><rect x="545" y="414" width="4" height="5" fill="#FFD58A" opacity="0.61"/><rect x="563" y="414" width="4" height="5" fill="#FFD58A" opacity="0.84"/><rect x="509" y="425" width="4" height="5" fill="#FFD58A" opacity="0.78"/><rect x="518" y="425" width="4" height="5" fill="#FFE9BF" opacity="0.85"/><rect x="536" y="425" width="4" height="5" fill="#FFE9BF" opacity="0.49"/><rect x="509" y="447" width="4" height="5" fill="#FFE9BF" opacity="0.79"/><rect x="536" y="458" width="4" height="5" fill="#FFD58A" opacity="0.59"/><rect x="554" y="458" width="4" height="5" fill="#FFD58A" opacity="0.65"/><rect x="527" y="469" width="4" height="5" fill="#FFD58A" opacity="0.73"/><rect x="563" y="469" width="4" height="5" fill="#8CA8FF" opacity="0.81"/><rect x="545" y="480" width="4" height="5" fill="#FFE9BF" opacity="0.90"/><rect x="536" y="491" width="4" height="5" fill="#FFE9BF" opacity="0.56"/><rect x="563" y="491" width="4" height="5" fill="#8CA8FF" opacity="0.95"/><rect x="518" y="502" width="4" height="5" fill="#FFD58A" opacity="0.62"/><rect x="545" y="513" width="4" height="5" fill="#FFD58A" opacity="0.69"/><rect x="554" y="513" width="4" height="5" fill="#FFE9BF" opacity="0.54"/><rect x="563" y="513" width="4" height="5" fill="#FFD58A" opacity="0.72"/><rect x="518" y="524" width="4" height="5" fill="#FFE9BF" opacity="0.62"/><rect x="527" y="524" width="4" height="5" fill="#FFE9BF" opacity="0.52"/><rect x="570" y="293" width="58" height="247" fill="#0C1130"/><rect x="620" y="301" width="4" height="5" fill="#FFD58A" opacity="0.62"/><rect x="602" y="312" width="4" height="5" fill="#FFD58A" opacity="0.75"/><rect x="584" y="323" width="4" height="5" fill="#FFE9BF" opacity="0.46"/><rect x="602" y="323" width="4" height="5" fill="#FFE9BF" opacity="0.60"/><rect x="611" y="323" width="4" height="5" fill="#FFE9BF" opacity="0.67"/><rect x="620" y="323" width="4" height="5" fill="#FFE9BF" opacity="0.67"/><rect x="602" y="334" width="4" height="5" fill="#8CA8FF" opacity="0.95"/><rect x="620" y="334" width="4" height="5" fill="#FFE9BF" opacity="0.94"/><rect x="584" y="345" width="4" height="5" fill="#8CA8FF" opacity="0.93"/><rect x="575" y="356" width="4" height="5" fill="#FFE9BF" opacity="0.76"/><rect x="620" y="356" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="584" y="367" width="4" height="5" fill="#FFE9BF" opacity="0.54"/><rect x="620" y="367" width="4" height="5" fill="#FFE9BF" opacity="0.82"/><rect x="584" y="378" width="4" height="5" fill="#FFE9BF" opacity="0.61"/><rect x="575" y="389" width="4" height="5" fill="#FFD58A" opacity="0.50"/><rect x="620" y="389" width="4" height="5" fill="#FFD58A" opacity="0.70"/><rect x="584" y="400" width="4" height="5" fill="#FFE9BF" opacity="0.75"/><rect x="602" y="400" width="4" height="5" fill="#FFD58A" opacity="0.53"/><rect x="575" y="411" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="593" y="411" width="4" height="5" fill="#FFE9BF" opacity="0.45"/><rect x="611" y="433" width="4" height="5" fill="#FFE9BF" opacity="0.45"/><rect x="593" y="455" width="4" height="5" fill="#8CA8FF" opacity="0.93"/><rect x="620" y="455" width="4" height="5" fill="#FFE9BF" opacity="0.75"/><rect x="593" y="477" width="4" height="5" fill="#FFD58A" opacity="0.56"/><rect x="620" y="477" width="4" height="5" fill="#FFE9BF" opacity="0.73"/><rect x="620" y="488" width="4" height="5" fill="#FFD58A" opacity="0.72"/><rect x="575" y="499" width="4" height="5" fill="#FFE9BF" opacity="0.77"/><rect x="584" y="499" width="4" height="5" fill="#FFE9BF" opacity="0.80"/><rect x="593" y="499" width="4" height="5" fill="#8CA8FF" opacity="0.56"/><rect x="611" y="499" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="584" y="510" width="4" height="5" fill="#FFD58A" opacity="0.76"/><rect x="593" y="521" width="4" height="5" fill="#8CA8FF" opacity="0.84"/><rect x="602" y="521" width="4" height="5" fill="#FFD58A" opacity="0.65"/><rect x="611" y="521" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="575" y="532" width="4" height="5" fill="#FFE9BF" opacity="0.51"/><rect x="584" y="532" width="4" height="5" fill="#FFD58A" opacity="0.76"/><rect x="629" y="280" width="49" height="260" fill="#0C1130"/><rect x="661" y="288" width="4" height="5" fill="#FFE9BF" opacity="0.51"/><rect x="661" y="299" width="4" height="5" fill="#FFE9BF" opacity="0.50"/><rect x="643" y="310" width="4" height="5" fill="#FFD58A" opacity="0.58"/><rect x="652" y="310" width="4" height="5" fill="#8CA8FF" opacity="0.46"/><rect x="652" y="321" width="4" height="5" fill="#FFE9BF" opacity="0.54"/><rect x="652" y="332" width="4" height="5" fill="#FFE9BF" opacity="0.72"/><rect x="643" y="343" width="4" height="5" fill="#FFE9BF" opacity="0.95"/><rect x="670" y="343" width="4" height="5" fill="#FFD58A" opacity="0.49"/><rect x="652" y="365" width="4" height="5" fill="#FFD58A" opacity="0.63"/><rect x="634" y="376" width="4" height="5" fill="#FFD58A" opacity="0.56"/><rect x="670" y="387" width="4" height="5" fill="#FFD58A" opacity="0.68"/><rect x="643" y="398" width="4" height="5" fill="#FFD58A" opacity="0.81"/><rect x="652" y="398" width="4" height="5" fill="#8CA8FF" opacity="0.59"/><rect x="670" y="409" width="4" height="5" fill="#FFD58A" opacity="0.89"/><rect x="652" y="453" width="4" height="5" fill="#FFE9BF" opacity="0.79"/><rect x="670" y="464" width="4" height="5" fill="#FFD58A" opacity="0.45"/><rect x="634" y="486" width="4" height="5" fill="#FFD58A" opacity="0.52"/><rect x="643" y="497" width="4" height="5" fill="#FFD58A" opacity="0.74"/><rect x="652" y="497" width="4" height="5" fill="#FFD58A" opacity="0.60"/><rect x="643" y="519" width="4" height="5" fill="#FFE9BF" opacity="0.72"/><rect x="670" y="519" width="4" height="5" fill="#FFD58A" opacity="0.56"/><rect x="643" y="530" width="4" height="5" fill="#FFE9BF" opacity="0.88"/><rect x="661" y="530" width="4" height="5" fill="#FFD58A" opacity="0.93"/><rect x="678" y="323" width="30" height="217" fill="#0C1130"/><rect x="692" y="331" width="4" height="5" fill="#FFD58A" opacity="0.59"/><rect x="683" y="342" width="4" height="5" fill="#FFE9BF" opacity="0.91"/><rect x="692" y="342" width="4" height="5" fill="#FFE9BF" opacity="0.88"/><rect x="701" y="342" width="4" height="5" fill="#8CA8FF" opacity="0.65"/><rect x="701" y="353" width="4" height="5" fill="#8CA8FF" opacity="0.85"/><rect x="683" y="364" width="4" height="5" fill="#FFE9BF" opacity="0.84"/><rect x="701" y="375" width="4" height="5" fill="#FFE9BF" opacity="0.73"/><rect x="692" y="386" width="4" height="5" fill="#FFE9BF" opacity="0.53"/><rect x="701" y="386" width="4" height="5" fill="#FFD58A" opacity="0.52"/><rect x="692" y="397" width="4" height="5" fill="#FFE9BF" opacity="0.66"/><rect x="701" y="463" width="4" height="5" fill="#FFD58A" opacity="0.73"/><rect x="683" y="474" width="4" height="5" fill="#FFE9BF" opacity="0.53"/><rect x="683" y="496" width="4" height="5" fill="#FFD58A" opacity="0.73"/><rect x="692" y="496" width="4" height="5" fill="#FFE9BF" opacity="0.82"/><rect x="701" y="529" width="4" height="5" fill="#FFE9BF" opacity="0.90"/><rect x="711" y="416" width="55" height="124" fill="#0C1130"/><rect x="734" y="424" width="4" height="5" fill="#FFD58A" opacity="0.48"/><rect x="725" y="435" width="4" height="5" fill="#8CA8FF" opacity="0.65"/><rect x="716" y="446" width="4" height="5" fill="#FFE9BF" opacity="0.46"/><rect x="716" y="479" width="4" height="5" fill="#FFE9BF" opacity="0.59"/><rect x="752" y="479" width="4" height="5" fill="#8CA8FF" opacity="0.56"/><rect x="716" y="490" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="734" y="490" width="4" height="5" fill="#8CA8FF" opacity="0.54"/><rect x="725" y="501" width="4" height="5" fill="#FFD58A" opacity="0.53"/><rect x="743" y="501" width="4" height="5" fill="#FFE9BF" opacity="0.53"/><rect x="716" y="512" width="4" height="5" fill="#FFD58A" opacity="0.68"/><rect x="752" y="523" width="4" height="5" fill="#FFD58A" opacity="0.47"/><rect x="770" y="411" width="64" height="129" fill="#0C1130"/><rect x="802" y="419" width="4" height="5" fill="#FFE9BF" opacity="0.48"/><rect x="811" y="419" width="4" height="5" fill="#8CA8FF" opacity="0.94"/><rect x="775" y="430" width="4" height="5" fill="#FFD58A" opacity="0.79"/><rect x="784" y="430" width="4" height="5" fill="#FFD58A" opacity="0.71"/><rect x="811" y="430" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="775" y="441" width="4" height="5" fill="#FFD58A" opacity="0.59"/><rect x="784" y="441" width="4" height="5" fill="#FFE9BF" opacity="0.58"/><rect x="802" y="441" width="4" height="5" fill="#FFD58A" opacity="0.65"/><rect x="775" y="452" width="4" height="5" fill="#FFD58A" opacity="0.78"/><rect x="793" y="474" width="4" height="5" fill="#FFD58A" opacity="0.57"/><rect x="811" y="485" width="4" height="5" fill="#FFD58A" opacity="0.90"/><rect x="820" y="485" width="4" height="5" fill="#FFE9BF" opacity="0.79"/><rect x="793" y="518" width="4" height="5" fill="#FFE9BF" opacity="0.76"/><rect x="784" y="529" width="4" height="5" fill="#FFE9BF" opacity="0.58"/><rect x="838" y="434" width="40" height="106" fill="#0C1130"/><rect x="843" y="442" width="4" height="5" fill="#FFE9BF" opacity="0.71"/><rect x="870" y="442" width="4" height="5" fill="#FFD58A" opacity="0.53"/><rect x="852" y="453" width="4" height="5" fill="#FFD58A" opacity="0.61"/><rect x="843" y="497" width="4" height="5" fill="#8CA8FF" opacity="0.82"/><rect x="852" y="497" width="4" height="5" fill="#FFD58A" opacity="0.45"/><rect x="861" y="497" width="4" height="5" fill="#8CA8FF" opacity="0.71"/><rect x="870" y="497" width="4" height="5" fill="#FFE9BF" opacity="0.71"/><rect x="870" y="508" width="4" height="5" fill="#FFE9BF" opacity="0.48"/><rect x="843" y="519" width="4" height="5" fill="#FFE9BF" opacity="0.91"/><rect x="861" y="530" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="882" y="459" width="49" height="81" fill="#0C1130"/><rect x="905" y="467" width="4" height="5" fill="#FFE9BF" opacity="0.93"/><rect x="896" y="478" width="4" height="5" fill="#FFD58A" opacity="0.91"/><rect x="905" y="478" width="4" height="5" fill="#FFE9BF" opacity="0.48"/><rect x="914" y="478" width="4" height="5" fill="#FFD58A" opacity="0.49"/><rect x="887" y="500" width="4" height="5" fill="#8CA8FF" opacity="0.92"/><rect x="923" y="500" width="4" height="5" fill="#FFD58A" opacity="0.67"/><rect x="896" y="522" width="4" height="5" fill="#FFE9BF" opacity="0.73"/><rect x="923" y="522" width="4" height="5" fill="#FFD58A" opacity="0.87"/><rect x="896" y="533" width="4" height="5" fill="#8CA8FF" opacity="0.49"/><rect x="923" y="533" width="4" height="5" fill="#FFD58A" opacity="0.81"/><rect x="934" y="330" width="29" height="210" fill="#0C1130"/><rect x="939" y="360" width="4" height="5" fill="#FFE9BF" opacity="0.55"/><rect x="957" y="360" width="4" height="5" fill="#FFE9BF" opacity="0.71"/><rect x="939" y="371" width="4" height="5" fill="#8CA8FF" opacity="0.58"/><rect x="957" y="382" width="4" height="5" fill="#FFE9BF" opacity="0.57"/><rect x="948" y="404" width="4" height="5" fill="#FFD58A" opacity="0.72"/><rect x="957" y="426" width="4" height="5" fill="#FFD58A" opacity="0.81"/><rect x="939" y="437" width="4" height="5" fill="#FFD58A" opacity="0.65"/><rect x="948" y="481" width="4" height="5" fill="#8CA8FF" opacity="0.88"/><rect x="957" y="481" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="939" y="492" width="4" height="5" fill="#8CA8FF" opacity="0.54"/><rect x="957" y="514" width="4" height="5" fill="#FFD58A" opacity="0.52"/><rect x="948" y="525" width="4" height="5" fill="#FFD58A" opacity="0.68"/><rect x="957" y="525" width="4" height="5" fill="#FFD58A" opacity="0.93"/><rect x="966" y="302" width="40" height="238" fill="#0C1130"/><rect x="989" y="321" width="4" height="5" fill="#FFD58A" opacity="0.87"/><rect x="971" y="332" width="4" height="5" fill="#FFE9BF" opacity="0.80"/><rect x="980" y="343" width="4" height="5" fill="#FFD58A" opacity="0.65"/><rect x="989" y="343" width="4" height="5" fill="#8CA8FF" opacity="0.53"/><rect x="989" y="354" width="4" height="5" fill="#FFD58A" opacity="0.81"/><rect x="980" y="365" width="4" height="5" fill="#FFE9BF" opacity="0.51"/><rect x="998" y="387" width="4" height="5" fill="#8CA8FF" opacity="0.59"/><rect x="998" y="398" width="4" height="5" fill="#8CA8FF" opacity="0.59"/><rect x="989" y="409" width="4" height="5" fill="#FFE9BF" opacity="0.47"/><rect x="971" y="431" width="4" height="5" fill="#FFE9BF" opacity="0.63"/><rect x="971" y="442" width="4" height="5" fill="#FFE9BF" opacity="0.85"/><rect x="971" y="453" width="4" height="5" fill="#FFD58A" opacity="0.75"/><rect x="989" y="453" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="989" y="464" width="4" height="5" fill="#FFD58A" opacity="0.63"/><rect x="971" y="475" width="4" height="5" fill="#FFD58A" opacity="0.87"/><rect x="998" y="475" width="4" height="5" fill="#FFD58A" opacity="0.50"/><rect x="971" y="486" width="4" height="5" fill="#FFD58A" opacity="0.70"/><rect x="989" y="486" width="4" height="5" fill="#8CA8FF" opacity="0.57"/><rect x="971" y="497" width="4" height="5" fill="#FFE9BF" opacity="0.63"/><rect x="980" y="497" width="4" height="5" fill="#8CA8FF" opacity="0.73"/><rect x="989" y="508" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="971" y="530" width="4" height="5" fill="#FFD58A" opacity="0.53"/><rect x="989" y="530" width="4" height="5" fill="#8CA8FF" opacity="0.76"/><rect x="998" y="530" width="4" height="5" fill="#FFD58A" opacity="0.49"/><rect x="1010" y="411" width="39" height="129" fill="#0C1130"/><rect x="1024" y="430" width="4" height="5" fill="#FFE9BF" opacity="0.94"/><rect x="1033" y="430" width="4" height="5" fill="#FFD58A" opacity="0.86"/><rect x="1042" y="441" width="4" height="5" fill="#8CA8FF" opacity="0.84"/><rect x="1015" y="452" width="4" height="5" fill="#FFD58A" opacity="0.52"/><rect x="1033" y="452" width="4" height="5" fill="#FFE9BF" opacity="0.84"/><rect x="1042" y="452" width="4" height="5" fill="#FFD58A" opacity="0.79"/><rect x="1024" y="463" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="1015" y="485" width="4" height="5" fill="#FFD58A" opacity="0.87"/><rect x="1033" y="485" width="4" height="5" fill="#FFE9BF" opacity="0.74"/><rect x="1033" y="507" width="4" height="5" fill="#8CA8FF" opacity="0.87"/><rect x="1054" y="453" width="33" height="87" fill="#0C1130"/><rect x="1068" y="472" width="4" height="5" fill="#FFD58A" opacity="0.74"/><rect x="1068" y="494" width="4" height="5" fill="#8CA8FF" opacity="0.85"/><rect x="1059" y="516" width="4" height="5" fill="#FFE9BF" opacity="0.78"/><rect x="1087" y="363" width="56" height="177" fill="#0C1130"/><rect x="1110" y="371" width="4" height="5" fill="#FFD58A" opacity="0.49"/><rect x="1137" y="371" width="4" height="5" fill="#FFE9BF" opacity="0.49"/><rect x="1137" y="382" width="4" height="5" fill="#FFD58A" opacity="0.64"/><rect x="1119" y="393" width="4" height="5" fill="#FFD58A" opacity="0.56"/><rect x="1092" y="415" width="4" height="5" fill="#FFD58A" opacity="0.65"/><rect x="1101" y="415" width="4" height="5" fill="#FFD58A" opacity="0.50"/><rect x="1137" y="426" width="4" height="5" fill="#FFE9BF" opacity="0.78"/><rect x="1092" y="437" width="4" height="5" fill="#FFE9BF" opacity="0.67"/><rect x="1092" y="459" width="4" height="5" fill="#FFD58A" opacity="0.73"/><rect x="1092" y="470" width="4" height="5" fill="#FFE9BF" opacity="0.69"/><rect x="1101" y="470" width="4" height="5" fill="#FFE9BF" opacity="0.52"/><rect x="1128" y="470" width="4" height="5" fill="#8CA8FF" opacity="0.54"/><rect x="1128" y="481" width="4" height="5" fill="#8CA8FF" opacity="0.77"/><rect x="1092" y="503" width="4" height="5" fill="#8CA8FF" opacity="0.86"/><rect x="1119" y="503" width="4" height="5" fill="#FFD58A" opacity="0.53"/><rect x="1137" y="503" width="4" height="5" fill="#FFE9BF" opacity="0.90"/><rect x="1145" y="389" width="51" height="151" fill="#0C1130"/><rect x="1177" y="397" width="4" height="5" fill="#8CA8FF" opacity="0.70"/><rect x="1150" y="408" width="4" height="5" fill="#FFE9BF" opacity="0.47"/><rect x="1159" y="419" width="4" height="5" fill="#8CA8FF" opacity="0.63"/><rect x="1177" y="430" width="4" height="5" fill="#FFE9BF" opacity="0.63"/><rect x="1168" y="441" width="4" height="5" fill="#FFD58A" opacity="0.83"/><rect x="1159" y="452" width="4" height="5" fill="#FFE9BF" opacity="0.53"/><rect x="1168" y="452" width="4" height="5" fill="#FFD58A" opacity="0.84"/><rect x="1150" y="474" width="4" height="5" fill="#FFD58A" opacity="0.72"/><rect x="1186" y="474" width="4" height="5" fill="#FFE9BF" opacity="0.79"/><rect x="1159" y="485" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="1150" y="507" width="4" height="5" fill="#FFD58A" opacity="0.70"/><rect x="1168" y="518" width="4" height="5" fill="#8CA8FF" opacity="0.76"/><rect x="1186" y="518" width="4" height="5" fill="#FFE9BF" opacity="0.75"/><rect x="1196" y="465" width="49" height="75" fill="#0C1130"/><rect x="1210" y="473" width="4" height="5" fill="#FFE9BF" opacity="0.56"/><rect x="1237" y="484" width="4" height="5" fill="#8CA8FF" opacity="0.51"/><rect x="1201" y="495" width="4" height="5" fill="#FFE9BF" opacity="0.93"/><rect x="1219" y="495" width="4" height="5" fill="#FFD58A" opacity="0.59"/><rect x="1210" y="506" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="1237" y="506" width="4" height="5" fill="#FFE9BF" opacity="0.81"/><rect x="1237" y="517" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="1228" y="528" width="4" height="5" fill="#8CA8FF" opacity="0.74"/><rect x="1250" y="312" width="71" height="228" fill="#0C1130"/><rect x="1273" y="320" width="4" height="5" fill="#8CA8FF" opacity="0.53"/><rect x="1291" y="320" width="4" height="5" fill="#FFD58A" opacity="0.67"/><rect x="1300" y="320" width="4" height="5" fill="#FFD58A" opacity="0.84"/><rect x="1309" y="320" width="4" height="5" fill="#FFE9BF" opacity="0.82"/><rect x="1291" y="331" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="1255" y="353" width="4" height="5" fill="#FFD58A" opacity="0.80"/><rect x="1273" y="353" width="4" height="5" fill="#8CA8FF" opacity="0.84"/><rect x="1264" y="364" width="4" height="5" fill="#FFE9BF" opacity="0.85"/><rect x="1291" y="364" width="4" height="5" fill="#FFD58A" opacity="0.71"/><rect x="1282" y="375" width="4" height="5" fill="#FFE9BF" opacity="0.92"/><rect x="1282" y="386" width="4" height="5" fill="#FFD58A" opacity="0.51"/><rect x="1309" y="386" width="4" height="5" fill="#FFD58A" opacity="0.68"/><rect x="1255" y="397" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="1309" y="397" width="4" height="5" fill="#FFD58A" opacity="0.90"/><rect x="1264" y="408" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="1291" y="419" width="4" height="5" fill="#FFD58A" opacity="0.81"/><rect x="1264" y="430" width="4" height="5" fill="#8CA8FF" opacity="0.75"/><rect x="1273" y="430" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="1291" y="430" width="4" height="5" fill="#FFD58A" opacity="0.77"/><rect x="1309" y="430" width="4" height="5" fill="#FFD58A" opacity="0.90"/><rect x="1255" y="441" width="4" height="5" fill="#FFD58A" opacity="0.47"/><rect x="1264" y="441" width="4" height="5" fill="#FFD58A" opacity="0.92"/><rect x="1291" y="441" width="4" height="5" fill="#8CA8FF" opacity="0.58"/><rect x="1300" y="441" width="4" height="5" fill="#FFD58A" opacity="0.69"/><rect x="1273" y="452" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="1282" y="452" width="4" height="5" fill="#FFE9BF" opacity="0.50"/><rect x="1255" y="463" width="4" height="5" fill="#FFD58A" opacity="0.73"/><rect x="1309" y="463" width="4" height="5" fill="#FFD58A" opacity="0.78"/><rect x="1291" y="474" width="4" height="5" fill="#FFD58A" opacity="0.86"/><rect x="1255" y="485" width="4" height="5" fill="#FFD58A" opacity="0.79"/><rect x="1282" y="485" width="4" height="5" fill="#FFE9BF" opacity="0.79"/><rect x="1291" y="485" width="4" height="5" fill="#FFD58A" opacity="0.87"/><rect x="1309" y="485" width="4" height="5" fill="#FFE9BF" opacity="0.59"/><rect x="1300" y="496" width="4" height="5" fill="#FFD58A" opacity="0.49"/><rect x="1309" y="496" width="4" height="5" fill="#FFD58A" opacity="0.71"/><rect x="1282" y="518" width="4" height="5" fill="#FFD58A" opacity="0.87"/><rect x="1309" y="518" width="4" height="5" fill="#FFE9BF" opacity="0.67"/><rect x="1300" y="529" width="4" height="5" fill="#8CA8FF" opacity="0.53"/><rect x="1326" y="275" width="56" height="265" fill="#0C1130"/><rect x="1376" y="283" width="4" height="5" fill="#FFD58A" opacity="0.62"/><rect x="1358" y="294" width="4" height="5" fill="#FFD58A" opacity="0.89"/><rect x="1331" y="305" width="4" height="5" fill="#FFE9BF" opacity="0.66"/><rect x="1349" y="305" width="4" height="5" fill="#FFD58A" opacity="0.93"/><rect x="1358" y="305" width="4" height="5" fill="#FFD58A" opacity="0.77"/><rect x="1367" y="316" width="4" height="5" fill="#FFD58A" opacity="0.56"/><rect x="1358" y="327" width="4" height="5" fill="#FFD58A" opacity="0.76"/><rect x="1376" y="327" width="4" height="5" fill="#FFE9BF" opacity="0.83"/><rect x="1349" y="338" width="4" height="5" fill="#FFD58A" opacity="0.77"/><rect x="1331" y="349" width="4" height="5" fill="#FFD58A" opacity="0.75"/><rect x="1358" y="349" width="4" height="5" fill="#FFD58A" opacity="0.72"/><rect x="1367" y="349" width="4" height="5" fill="#FFD58A" opacity="0.52"/><rect x="1376" y="349" width="4" height="5" fill="#8CA8FF" opacity="0.77"/><rect x="1349" y="371" width="4" height="5" fill="#FFD58A" opacity="0.88"/><rect x="1376" y="371" width="4" height="5" fill="#8CA8FF" opacity="0.86"/><rect x="1331" y="382" width="4" height="5" fill="#FFD58A" opacity="0.85"/><rect x="1358" y="382" width="4" height="5" fill="#FFD58A" opacity="0.49"/><rect x="1367" y="382" width="4" height="5" fill="#FFE9BF" opacity="0.78"/><rect x="1376" y="382" width="4" height="5" fill="#FFD58A" opacity="0.69"/><rect x="1340" y="393" width="4" height="5" fill="#FFE9BF" opacity="0.78"/><rect x="1358" y="393" width="4" height="5" fill="#FFD58A" opacity="0.60"/><rect x="1358" y="404" width="4" height="5" fill="#FFE9BF" opacity="0.84"/><rect x="1340" y="415" width="4" height="5" fill="#FFD58A" opacity="0.90"/><rect x="1349" y="415" width="4" height="5" fill="#8CA8FF" opacity="0.92"/><rect x="1358" y="415" width="4" height="5" fill="#FFD58A" opacity="0.89"/><rect x="1358" y="426" width="4" height="5" fill="#FFD58A" opacity="0.78"/><rect x="1376" y="426" width="4" height="5" fill="#FFD58A" opacity="0.69"/><rect x="1340" y="437" width="4" height="5" fill="#8CA8FF" opacity="0.50"/><rect x="1349" y="437" width="4" height="5" fill="#8CA8FF" opacity="0.91"/><rect x="1376" y="437" width="4" height="5" fill="#FFD58A" opacity="0.48"/><rect x="1367" y="448" width="4" height="5" fill="#FFD58A" opacity="0.69"/><rect x="1376" y="448" width="4" height="5" fill="#8CA8FF" opacity="0.51"/><rect x="1349" y="459" width="4" height="5" fill="#FFD58A" opacity="0.71"/><rect x="1367" y="459" width="4" height="5" fill="#8CA8FF" opacity="0.58"/><rect x="1349" y="470" width="4" height="5" fill="#8CA8FF" opacity="0.77"/><rect x="1358" y="470" width="4" height="5" fill="#FFE9BF" opacity="0.78"/><rect x="1376" y="470" width="4" height="5" fill="#8CA8FF" opacity="0.69"/><rect x="1331" y="481" width="4" height="5" fill="#FFD58A" opacity="0.76"/><rect x="1376" y="481" width="4" height="5" fill="#FFD58A" opacity="0.84"/><rect x="1340" y="492" width="4" height="5" fill="#FFE9BF" opacity="0.52"/><rect x="1349" y="503" width="4" height="5" fill="#FFD58A" opacity="0.46"/><rect x="1331" y="525" width="4" height="5" fill="#FFD58A" opacity="0.65"/><rect x="1349" y="525" width="4" height="5" fill="#8CA8FF" opacity="0.57"/><rect x="1385" y="416" width="69" height="124" fill="#0C1130"/><rect x="1399" y="424" width="4" height="5" fill="#8CA8FF" opacity="0.55"/><rect x="1426" y="424" width="4" height="5" fill="#FFE9BF" opacity="0.47"/><rect x="1435" y="424" width="4" height="5" fill="#8CA8FF" opacity="0.78"/><rect x="1444" y="424" width="4" height="5" fill="#FFE9BF" opacity="0.84"/><rect x="1390" y="435" width="4" height="5" fill="#FFD58A" opacity="0.53"/><rect x="1435" y="446" width="4" height="5" fill="#FFE9BF" opacity="0.89"/><rect x="1444" y="446" width="4" height="5" fill="#FFD58A" opacity="0.66"/><rect x="1390" y="457" width="4" height="5" fill="#8CA8FF" opacity="0.85"/><rect x="1417" y="457" width="4" height="5" fill="#FFD58A" opacity="0.93"/><rect x="1390" y="468" width="4" height="5" fill="#FFD58A" opacity="0.93"/><rect x="1408" y="468" width="4" height="5" fill="#FFD58A" opacity="0.89"/><rect x="1408" y="479" width="4" height="5" fill="#FFD58A" opacity="0.70"/><rect x="1444" y="501" width="4" height="5" fill="#8CA8FF" opacity="0.56"/><rect x="1426" y="523" width="4" height="5" fill="#FFD58A" opacity="0.72"/><rect x="1444" y="523" width="4" height="5" fill="#FFD58A" opacity="0.64"/><path d="M0 540 H1440 V760 H0Z" fill="#070B18"/><path d="M0 574 C300 610 620 558 900 600 S1300 650 1440 610 V760 H0Z" fill="#0A1030"/><circle cx="0" cy="574" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="-1" y="580" width="2" height="25" fill="#FFD58A" opacity=".18"/><circle cx="16" cy="576" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="32" cy="579" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="48" cy="581" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="47" y="587" width="2" height="26" fill="#FFD58A" opacity=".18"/><circle cx="64" cy="583" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="80" cy="585" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="96" cy="588" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="95" y="594" width="2" height="35" fill="#FFD58A" opacity=".18"/><circle cx="112" cy="590" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="128" cy="592" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="144" cy="594" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="143" y="600" width="2" height="29" fill="#FFD58A" opacity=".18"/><circle cx="160" cy="596" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="176" cy="598" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="192" cy="600" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="191" y="606" width="2" height="38" fill="#FFD58A" opacity=".18"/><circle cx="208" cy="602" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="224" cy="603" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="240" cy="605" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="239" y="611" width="2" height="25" fill="#FFD58A" opacity=".18"/><circle cx="256" cy="607" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="272" cy="608" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="288" cy="609" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="287" y="615" width="2" height="18" fill="#FFD58A" opacity=".18"/><circle cx="304" cy="611" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="320" cy="612" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="336" cy="613" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="335" y="619" width="2" height="21" fill="#FFD58A" opacity=".18"/><circle cx="352" cy="614" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="368" cy="615" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="384" cy="615" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="383" y="621" width="2" height="34" fill="#FFD58A" opacity=".18"/><circle cx="400" cy="616" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="416" cy="616" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="432" cy="617" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="431" y="623" width="2" height="20" fill="#FFD58A" opacity=".18"/><circle cx="448" cy="617" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="464" cy="617" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="480" cy="617" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="479" y="623" width="2" height="42" fill="#FFD58A" opacity=".18"/><circle cx="496" cy="617" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="512" cy="616" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="528" cy="616" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="527" y="622" width="2" height="22" fill="#FFD58A" opacity=".18"/><circle cx="544" cy="616" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="560" cy="615" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="576" cy="614" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="575" y="620" width="2" height="17" fill="#FFD58A" opacity=".18"/><circle cx="592" cy="613" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="608" cy="612" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="624" cy="611" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="623" y="617" width="2" height="15" fill="#FFD58A" opacity=".18"/><circle cx="640" cy="610" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="656" cy="609" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="672" cy="608" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="671" y="614" width="2" height="30" fill="#FFD58A" opacity=".18"/><circle cx="688" cy="607" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="704" cy="605" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="720" cy="604" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="719" y="610" width="2" height="18" fill="#FFD58A" opacity=".18"/><circle cx="736" cy="602" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="752" cy="600" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="768" cy="599" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="767" y="605" width="2" height="42" fill="#FFD58A" opacity=".18"/><circle cx="784" cy="597" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="800" cy="595" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="816" cy="593" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="815" y="599" width="2" height="26" fill="#FFD58A" opacity=".18"/><circle cx="832" cy="592" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="848" cy="590" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="864" cy="588" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="863" y="594" width="2" height="33" fill="#FFD58A" opacity=".18"/><circle cx="880" cy="586" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="896" cy="584" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="912" cy="582" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="911" y="588" width="2" height="27" fill="#FFD58A" opacity=".18"/><circle cx="928" cy="581" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="944" cy="579" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="960" cy="577" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="959" y="583" width="2" height="34" fill="#FFD58A" opacity=".18"/><circle cx="976" cy="575" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="992" cy="574" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1008" cy="572" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="1007" y="578" width="2" height="16" fill="#FFD58A" opacity=".18"/><circle cx="1024" cy="571" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1040" cy="569" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1056" cy="568" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="1055" y="574" width="2" height="29" fill="#FFD58A" opacity=".18"/><circle cx="1072" cy="566" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1088" cy="565" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1104" cy="564" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="1103" y="570" width="2" height="32" fill="#FFD58A" opacity=".18"/><circle cx="1120" cy="563" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1136" cy="562" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1152" cy="561" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="1151" y="567" width="2" height="28" fill="#FFD58A" opacity=".18"/><circle cx="1168" cy="560" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1184" cy="559" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1200" cy="559" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="1199" y="565" width="2" height="44" fill="#FFD58A" opacity=".18"/><circle cx="1216" cy="558" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1232" cy="558" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1248" cy="558" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="1247" y="564" width="2" height="24" fill="#FFD58A" opacity=".18"/><circle cx="1264" cy="558" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1280" cy="558" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1296" cy="558" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="1295" y="564" width="2" height="32" fill="#FFD58A" opacity=".18"/><circle cx="1312" cy="558" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1328" cy="558" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1344" cy="559" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="1343" y="565" width="2" height="31" fill="#FFD58A" opacity=".18"/><circle cx="1360" cy="559" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1376" cy="560" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1392" cy="561" r="1.6" fill="#FFD58A" opacity=".85"/><rect x="1391" y="567" width="2" height="25" fill="#FFD58A" opacity=".18"/><circle cx="1408" cy="562" r="1.6" fill="#FFD58A" opacity=".85"/><circle cx="1424" cy="563" r="1.6" fill="#FFD58A" opacity=".85"/></svg><img class="photo" src="lima-noche.jpg" alt="">
+<div class="w">
+<p class="kicker">Agencia agéntica · Lima, Perú</p>
+<h1>Agentes de IA que trabajan para tu empresa. <span class="gt">Tu equipo decide.</span></h1>
+<p class="lede">Conectamos tus sistemas y dejamos agentes de IA haciendo el trabajo repetitivo de administración, contabilidad, marketing y atención. Tú ves los resultados y tu equipo aprueba cada paso.</p>
+<div class="cta"><a class="btn" href="#contacto">Agenda un diagnóstico</a><a class="btn ghost" href="#servicios">Ver servicios</a></div>
+</div></div>
 
-  <section class="integ"><div class="wrap">
-    <div class="integ-h"><b>Integraciones</b><span>Los agentes trabajan sobre los sistemas que ya usas. No cambias nada.</span></div>
-    <div class="integ-g" id="integ"></div>
-  </div></section>
-  
-  
-  
+<div class="marq"><div class="w"><small>Confían en nosotros</small>
+<span class="cl"><img src="clientes/tribeca.png" alt="Tribeca Inmobiliaria"><b>Tribeca Inmobiliaria</b></span>
+<span class="cl"><img src="clientes/grupo_reyna.png" alt="Grupo Reyna"><b>Grupo Reyna</b></span>
+<span class="cl"><img src="clientes/value_capital.png" alt="Value Capital"><b>Value Capital</b></span>
+<span class="cl"><img src="clientes/dhc.png" alt="De Bracamonte Haaker Castellares Abogados"><b>DHC Abogados</b></span>
+</div></div>
 
-<section class="sec" id="agentes-sec">
-    <div class="wrap">
-      <div class="sec-h"><p class="kick">Soluciones</p><h2>Una solución para cada desafío</h2><p>Cuatro frentes que se contratan por separado o juntos. Empezamos por el que más horas o plata te ahorra.</p></div>
-      <div class="svc-cards" id="svcCards"></div>
-    </div>
-  </section>
+<section class="light"><div class="w">
+<p class="eye">El problema</p>
+<h2>Tus números existen, pero llegan tarde y repartidos</h2>
+<div class="g3">
+<div class="stat"><b>30 días</b><h3>Para saber cuánto ganaste</h3><p>El resultado llega cuando el contador cierra el mes. Para entonces ya no se puede corregir.</p></div>
+<div class="stat"><b>3 a 4 h</b><h3>Al día armando reportes</h3><p>Cuadrar caja, pasar facturas y juntar números en Excel, a mano.</p></div>
+<div class="stat"><b>Sin medir</b><h3>La pauta no se cruza con ventas</h3><p>Se invierte en Meta sin saber cuántas ventas, citas o visitas trae cada anuncio.</p></div>
+</div></div></section>
 
-  <section class="sec split-sec" style="padding-top:0">
-    <div class="wrap split">
-      <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="media/caso.jpg" aria-hidden="true"><source src="media/caso.mp4" type="video/mp4"></video></div>
-      <div><p class="kick">Control</p><h2 style="margin-top:10px">Nada se paga, se publica ni se registra sin tu visto bueno</h2>
-        <p class="lead2">Los agentes preparan el trabajo y tu equipo lo aprueba con un clic. Cada acción queda en una bitácora que puede revisar tu contador o tu auditor.</p>
-        <ul class="ticks"><li>Aprobación humana para pagos, publicaciones y asientos</li><li>Alertas por WhatsApp cuando algo no cuadra</li><li>Bitácora lista para tu contador o auditor</li></ul></div>
-    </div>
-  </section>
+<section id="que-hacemos"><div class="w two">
+<div><p class="eye">Qué hacemos</p><h2>Conectamos tus sistemas y ponemos agentes de IA a trabajar en ellos.</h2>
+<p class="lede">Una agencia tradicional te entrega un reporte al mes. Nosotros dejamos agentes funcionando dentro de tu operación todos los días. Tú ves el resultado en una pantalla.</p>
+<ul class="checks"><li>Sobre los sistemas que ya usas. No cambias nada.</li><li>Nada se paga, se publica ni se registra sin tu visto bueno.</li><li>Tus datos y tus cuentas quedan a nombre de tu empresa.</li></ul></div>
+<div class="mock" aria-label="Ejemplo de tablero con datos inventados"><div class="top"><span>Tablero · dos unidades</span><span>Ejemplo · datos inventados</span></div>
+<div class="tiles"><div class="tile"><small>Venta de ayer</small><b>S/ 41,200</b><span>Unidad 1: 27k · Unidad 2: 14k</span></div><div class="tile"><small>Utilidad de la semana</small><b>31%</b><span>+2 pts vs. semana anterior</span></div><div class="tile"><small>Costos directos</small><b>29%</b><span>Dentro del tope de 30%</span></div><div class="tile"><small>Pauta sobre venta</small><b>5.2%</b><span class="r">Sobre el tope de 4%</span></div></div>
+<div class="al"><span>Un proveedor subió 18% su precio habitual.</span><em>Ver alternativas</em></div><div class="al"><span>Comisión cobrada de más: S/ 214.</span><em>Preparar reclamo</em></div></div></div>
+</div></section>
 
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-h"><p class="kick">El problema</p><h2>Lo que vemos en casi todas las empresas</h2></div>
-      <div class="g3">
-        <div class="card"><span class="pain">30 días</span><h3>Los números llegan tarde</h3><p>Se sabe cuánto ganó cada área cuando cierra el contador. Para entonces ya no se puede corregir nada.</p></div>
-        <div class="card"><span class="pain">3 a 4 h</span><h3>Al día armando reportes a mano</h3><p>Cuadrar caja, pasar facturas y juntar números en Excel. Es el tiempo que suele irse en un negocio con dos o tres locales.</p></div>
-        <div class="card"><span class="pain">S/ ?</span><h3>La pauta no se mide en ventas</h3><p>Se invierte en Meta sin saber cuántas mesas, citas o ventas trae cada anuncio.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-h"><p class="kick">Qué hacemos</p><h2>Un solo sistema y tres frentes de trabajo</h2><p>Se contratan por separado o juntos. Lo que conectamos una vez sirve para el siguiente frente. <a href="#servicios" style="color:var(--acc);font-weight:600;text-decoration:none">Ver todos los servicios →</a></p></div>
-      <div class="g3">
-        <div class="card"><span class="ic" data-i="db"></span><h3>Datos y gestión</h3><p>ERP flexible y tablero gerencial con resultados por local o área, cada semana.</p></div>
-        <div class="card"><span class="ic" data-i="book"></span><h3>Administración y finanzas</h3><p>Caja, facturas, conciliación y contabilidad al día, con aprobación de tu equipo.</p></div>
-        <div class="card"><span class="ic" data-i="ads"></span><h3>Marketing y ventas</h3><p>Pauta medida en ventas, reseñas y clientes frecuentes que vuelven.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec band">
-    <div class="wrap">
-      <div class="sec-h"><p class="kick">Cómo trabajamos</p><h2>Primero probamos con tu data. Después escalamos.</h2></div>
-      <div class="steps">
-        <div class="step"><span class="t">1 semana</span><b>Diagnóstico</b><p>Medimos cuántas horas y cuánta plata se van hoy.</p></div>
-        <div class="step"><span class="t">Según alcance</span><b>Implementación</b><p>Integración, capacitación y paso a producción.</p></div>
-        <div class="step"><span class="t">Mensual</span><b>Operación</b><p>Soporte, monitoreo y mejoras continuas.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-h"><p class="kick">Proyectos</p><h2>Cómo se ve en la práctica</h2></div>
-      <div class="g2">
-        <div class="card"><span class="kind">Restaurantes y bares</span><h3>Utilidad por local, cada semana</h3><p>Ventas, costo primo, gastos del local, planilla de Buk y depreciación en un tablero, con alertas del día.</p><a class="more" href="#proyectos">Ver proyecto →</a></div>
-        <div class="card"><span class="kind">Fondos colectivos</span><h3>Reportes regulatorios sin diferencias</h3><p>Data warehouse para la SMV y agentes que concilian y contabilizan miles de comprobantes al mes.</p><a class="more" href="#proyectos">Ver proyecto →</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="logos-row">
-    <div class="wrap">
-      <p class="lr-h">Empresas que ya confían en nosotros</p>
-      <div class="lr">
-        <img src="clientes/tribeca.png" alt="Tribeca Inmobiliaria" style="width:120px">
-        <img src="clientes/grupo_reyna.png" alt="Grupo Reyna" style="width:170px">
-        <img src="clientes/value_capital.png" alt="Value Capital" style="width:150px">
-        <img src="clientes/dhc.png" alt="De Bracamonte Haaker Castellares Abogados" style="width:230px">
-      </div>
-    </div>
-  </section>
-
-  <section class="sec"><div class="wrap"><div class="final"><div><h2>¿Qué tarea le quita más horas a tu equipo?</h2><p>En la reunión de diagnóstico salimos con el primer paso definido y la meta para medirlo.</p></div><a class="btn" href="#contacto">Conversemos</a></div></div></section>
+<section id="servicios" style="padding-top:0"><div class="w">
+<p class="eye">Servicios</p>
+<h2>Cuatro frentes. Empiezas por el que más horas te ahorra.</h2>
+<div class="g2">
+<div class="card"><p class="num">01</p><h3>Agentes de IA</h3><p>Agentes que hacen el trabajo repetitivo de tu back office todos los días, con reglas que aprueba tu equipo.</p><ul><li>Cierre de caja y conciliación</li><li>Contabilidad diaria</li><li>SUNAT: SIRE, PLE y vencimientos</li></ul></div>
+<div class="card"><p class="num">02</p><h3>Dashboards y reportería</h3><p>La data de todos tus sistemas en un tablero gerencial, en tiempo real y desde el celular.</p><ul><li>Resultados por local, proyecto o área</li><li>Reporte automático cada lunes</li><li>Alertas cuando algo se sale de lo normal</li></ul></div>
+<div class="card"><p class="num">03</p><h3>Meta Ads y marketing</h3><p>Pauta que se mide en ventas, no en likes, con un agente que la revisa a diario.</p><ul><li>Optimización diaria de Meta Ads</li><li>Costo por venta y por cliente</li><li>Reseñas y clientes frecuentes</li></ul></div>
+<div class="card"><p class="num">04</p><h3>ERP e integraciones</h3><p>Un solo sistema que junta ventas, planilla, compras y gastos, conectado a las apps que ya usas.</p><ul><li>Bancos, SUNAT, planilla y tu sistema de ventas</li><li>Activo fijo y gastos por unidad</li><li>Sin cambiar tus sistemas</li></ul></div>
 </div>
+<p class="lede" style="margin-top:40px">Se conectan a lo que ya usas:</p>
+<div class="chips"><span><b>InfoRest</b><i>POS</i></span><span><b>Buk</b><i>Planilla</i></span><span><b>SUNAT</b><i>Tributario</i></span><span><b>Bancos</b><i>Abonos</i></span><span><b>Meta Ads</b><i>Pauta</i></span><span><b>WhatsApp</b><i>Alertas y atención</i></span><span><b>Excel</b><i>Reportes</i></span><span><b>Tu CRM o ERP</b><i>Lo conectamos</i></span></div>
+</div></section>
 
-<!-- SERVICIOS -->
-<div class="page" id="p-servicios" hidden>
-  <section class="page-head"><div class="wrap"><p class="kick">Servicios</p><h1 style="margin-top:10px">Todo lo que podemos poner a trabajar</h1><p>Cada servicio dice si es un agente de IA, una automatización con reglas o una capa de datos. Ninguno reemplaza a tu equipo: le quita el trabajo repetitivo.</p></div></section>
-  <section class="sec" style="padding-top:32px"><div class="wrap svc" id="svc"></div></section>
+<section id="industrias" class="light"><div class="w">
+<p class="eye">Industrias</p>
+<h2>El mismo método, adaptado a tu rubro</h2>
+<div class="g4">
+<div class="card ind"><h3>Restaurantes y bares</h3><p>Utilidad por local cada semana, costo de insumos, turnos y clientes frecuentes.</p></div>
+<div class="card ind"><h3>Inmobiliarias</h3><p>Leads atendidos al instante y pauta medida en visitas y separaciones.</p></div>
+<div class="card ind"><h3>Servicios financieros</h3><p>Reportes regulatorios sin diferencias, conciliación y contabilidad automática.</p></div>
+<div class="card ind"><h3>Servicios profesionales</h3><p>Horas, facturación y cobranza por cliente en un solo tablero.</p></div>
 </div>
+<p class="eye" style="margin-top:72px">Proyectos</p>
+<h2>Lo que ya está funcionando</h2>
+<div class="g2">
+<div class="card case"><span class="tag">Fondos colectivos · supervisados por la SMV</span><h3>Primero reportes exactos para el regulador, luego contabilidad automática</h3><p>Un data warehouse regulatorio sin tocar producción, un agente que concilia cada abono con su cuota y otro que contabiliza con reglas aprobadas.</p>
+<div class="nums"><div><b>+1,000</b><span>comprobantes al mes</span></div><div><b>8 h → &lt; 1 h</b><span>meta de cierre mensual</span></div><div><b>0%</b><span>meta de diferencias en reportes</span></div><div><b>3 semanas</b><span>primera fase en producción</span></div></div></div>
+<div class="card case"><span class="tag">Inmobiliaria · varios proyectos</span><h3>Cada lead atendido al instante y medido hasta la visita</h3><p>Los leads de portales, web y pauta entran a un solo flujo: respuesta automática por WhatsApp, derivación al asesor del proyecto y seguimiento de quién fue contactado.</p>
+<div class="nums"><div><b>WhatsApp</b><span>respuesta y recontacto automáticos</span></div><div><b>Diario</b><span>corte de leads por proyecto</span></div><div><b>Por asesor</b><span>asignación y reasignación</span></div><div><b>Pauta</b><span>medida en visitas, no en clics</span></div></div></div>
+</div></section>
 
-<!-- INDUSTRIAS -->
-<div class="page" id="p-industrias" hidden>
-  <section class="page-head"><div class="wrap"><p class="kick">Industrias</p><h1 style="margin-top:10px">Paquetes armados para cada rubro</h1><p>Los mismos módulos, ordenados según el dolor de tu sector.</p></div></section>
-  <section class="sec" style="padding-top:32px"><div class="wrap">
-    <div class="tabs" role="tablist" aria-label="Industrias" id="tabs"></div>
-    <div class="ipanel" role="tabpanel" id="ipanel" aria-live="polite"></div>
-  </div></section>
-</div>
+<section id="proceso"><div class="w">
+<p class="eye">Cómo trabajamos</p>
+<h2>Primero probamos con tu data. <span class="gt">Después escalamos.</span></h2>
+<div class="g3">
+<div class="step"><small>1 semana</small><h3>Diagnóstico</h3><p>Medimos cuántas horas y cuánta plata se van hoy, y elegimos por dónde empezar.</p></div>
+<div class="step"><small>Por etapas · precio cerrado</small><h3>Implementación</h3><p>Conectamos, capacitamos y pasamos a producción. 50% al inicio y 50% contra entrega.</p></div>
+<div class="step"><small>Mensual</small><h3>Operación</h3><p>Operamos los agentes contigo: soporte, monitoreo y mejoras.</p></div>
+</div></div></section>
 
-<!-- PROYECTOS -->
-<div class="page" id="p-proyectos" hidden>
-  <section class="page-head"><div class="wrap"><p class="kick">Proyectos</p><h1 style="margin-top:10px">Cómo se ve en la práctica</h1><p>Dos proyectos tipo. Por confidencialidad no publicamos nombres de clientes.</p></div></section>
-  <section class="sec" style="padding-top:32px"><div class="wrap">
-    <article class="proj">
-      <div class="proj-top">
-        <div><span class="kind">Restaurantes y bares · 2 locales</span><h3>Un ERP flexible para ver cuánto le queda a cada local, cada semana.</h3><p>Juntamos caja, InfoRest, Buk, SUNAT, reservas y Meta en un solo tablero. El gerente ve ventas, costo primo, gastos, depreciación y utilidad neta por local, sin esperar el cierre del contador.</p></div>
-        <div class="facts">
-          <div><b>8</b><span>sistemas conectados</span></div>
-          <div><b>Lunes</b><span>reporte de una página por local</span></div>
-          <div><b>Diario</b><span>alertas de gastos y excepciones</span></div>
-          <div><b>3 niveles</b><span>de clientes según frecuencia y gasto</span></div>
-        </div>
-      </div>
-      <div class="proj-mid">
-        <div><h4>El desafío</h4><ul>
-          <li><b>Resultados tarde.</b> <span>Cuánto ganó cada local se sabía al cierre de mes.</span></li>
-          <li><b>Costo escondido.</b> <span>Platos con cambios que suben el costo y no se cobran.</span></li>
-          <li><b>Gastos sin control.</b> <span>Luz, agua y alquiler se revisaban al llegar el recibo.</span></li>
-          <li><b>Clientes sin memoria.</b> <span>Nadie sabía quién venía cada semana.</span></li></ul></div>
-        <div><h4>La solución</h4><ul>
-          <li><b>Resultados por local</b> <span>hasta la utilidad neta, contra el periodo anterior.</span></li>
-          <li><b>Alertas del día</b> <span>cuando un gasto o insumo se dispara.</span></li>
-          <li><b>Clientes por nivel</b> <span>y mesa guardada cuando reserva un cliente top.</span></li>
-          <li><b>Activo fijo</b> <span>con depreciación mensual por local.</span></li></ul></div>
-      </div>
-    </article>
-    <article class="proj">
-      <div class="proj-top">
-        <div><span class="kind">Fondos colectivos · entidad supervisada por la SMV</span><h3>Primero, reportes exactos para el regulador. Después, la contabilidad en automático.</h3><p>Un data warehouse regulatorio entrega reportes trazables sin reemplazar sistemas. Sobre ese mismo modelo de datos, agentes de IA concilian y contabilizan cada comprobante del mes.</p></div>
-        <div class="facts">
-          <div><b>0%</b><span>meta de diferencias en reportes SMV</span></div>
-          <div><b>&lt; 1 h</b><span>meta de cierre mensual (hoy 8 h)</span></div>
-          <div><b>27 mil</b><span>comprobantes al mes</span></div>
-          <div><b>3 semanas</b><span>para la primera fase en producción</span></div>
-        </div>
-      </div>
-      <div class="proj-mid">
-        <div><h4>El desafío</h4><ul>
-          <li><b>Regulatorio.</b> <span>Reportes observados por tardíos y fuera de formato.</span></li>
-          <li><b>Integración.</b> <span>Más de 100 líneas por operación y contabilidad recibe 1 a 3.</span></li>
-          <li><b>Operación.</b> <span>Conciliación manual de miles de comprobantes al mes.</span></li></ul></div>
-        <div><h4>La solución</h4><ul>
-          <li><b>Data warehouse regulatorio</b> <span>sin tocar producción.</span></li>
-          <li><b>Agente de conciliación</b> <span>que cruza cada abono con su cuota.</span></li>
-          <li><b>Agente contable y tributario</b> <span>con reglas aprobadas por contabilidad.</span></li></ul></div>
-      </div>
-    </article>
-  </div></section>
-</div>
+<section class="light" id="preguntas"><div class="w">
+<p class="eye">Preguntas frecuentes</p>
+<h2>Antes de empezar</h2>
+<div style="margin-top:30px">
+<details open><summary>¿Tengo que cambiar mis sistemas?</summary><p>No. Nos conectamos a lo que ya usas: POS, InfoRest, Buk, SUNAT, bancos, Meta y Excel.</p></details>
+<details><summary>¿La IA toma decisiones sola?</summary><p>No. Los agentes proponen y dejan todo registrado. Tu equipo aprueba lo importante.</p></details>
+<details><summary>¿Cómo se paga?</summary><p>Precio cerrado por fase: 50% al inicio y 50% contra entrega. La operación es un fee mensual.</p></details>
+<details><summary>¿De quién son los datos?</summary><p>Tuyos. Las cuentas y la infraestructura quedan a nombre de tu empresa.</p></details>
+</div></div></section>
 
-<!-- CÓMO TRABAJAMOS -->
-<div class="page" id="p-como-trabajamos" hidden>
-  <section class="page-head"><div class="wrap"><p class="kick">Cómo trabajamos</p><h1 style="margin-top:10px">Los agentes proponen. Tu equipo decide.</h1><p>Avanzamos por fases cortas, cada una con algo funcionando que puedes revisar antes de pagar la siguiente.</p></div></section>
-  <section class="sec band" style="margin-top:40px"><div class="wrap">
-    <div class="steps">
-      <div class="step"><span class="t">1 semana</span><b>Diagnóstico</b><p>Revisamos procesos y sistemas, y elegimos el frente que más rápido devuelve la inversión.</p></div>
-      <div class="step"><span class="t">Según alcance</span><b>Implementación</b><p>Integración, capacitación del equipo y paso a producción con pruebas en paralelo.</p></div>
-      <div class="step"><span class="t">Mensual</span><b>Operación</b><p>Soporte, respaldos, monitoreo y mejoras continuas.</p></div>
-    </div>
-  </div></section>
-  <section class="sec"><div class="wrap">
-    <div class="sec-h"><p class="kick">Principios</p><h2>Control y datos, siempre de tu lado</h2></div>
-    <div class="g3" id="why"></div>
-  </div></section>
-  <section class="sec" style="padding-top:0"><div class="wrap">
-    <div class="sec-h"><p class="kick">Preguntas frecuentes</p><h2>Lo que más nos preguntan</h2></div>
-    <div class="faq">
-      <details><summary>¿Tengo que cambiar mis sistemas?</summary><p>No. Nos conectamos a lo que ya usas (POS, InfoRest, Buk, SUNAT, bancos, Meta, Excel) y juntamos todo en un solo lugar.</p></details>
-      <details><summary>¿La IA toma decisiones sola?</summary><p>No. Los agentes proponen y dejan todo registrado. Nada se paga, se publica ni se registra sin las reglas que aprueba tu equipo.</p></details>
-      <details><summary>¿Cuánto tiempo toma?</summary><p>El diagnóstico dura una semana. La implementación depende de cuántos sistemas conectamos y se hace por etapas, empezando por lo que más ahorra.</p></details>
-      <details><summary>¿Cómo se paga?</summary><p>Precio cerrado por fase, 50% al empezar y 50% contra entrega funcionando. La operación es un fee mensual.</p></details>
-      <details><summary>¿De quién son los datos?</summary><p>Tuyos. Las cuentas y la infraestructura quedan a nombre de tu empresa, y tú decides quién ve qué.</p></details>
-    </div>
-  </div></section>
+<section id="contacto"><div class="w"><div class="band">
+<div>
+<h2>¿Qué tarea le quita más horas a tu equipo?</h2>
+<p class="lede">Cuéntanos qué sistemas usas y qué tarea te pesa más. De la primera reunión salimos con el primer paso definido.</p>
+<ul><li>Lima, Perú</li></ul>
 </div>
-
-<!-- CONTACTO -->
-<div class="page" id="p-contacto" hidden>
-  <section class="page-head"><div class="wrap"><p class="kick">Contacto</p><h1 style="margin-top:10px">Agenda un diagnóstico</h1><p>Cuéntanos qué tarea le quita más horas a tu equipo. En una reunión de 30 minutos salimos con el primer paso definido.</p></div></section>
-  <section class="sec" style="padding-top:32px"><div class="wrap contact">
-    <div class="card"><h3>Escríbenos</h3>
-      <div class="cinfo">
-        <div><span>WhatsApp</span><b class="pending">Por definir</b></div>
-        <div><span>Correo</span><b class="pending">Por definir</b></div>
-        <div><span>Ciudad</span><b>Lima, Perú</b></div>
-      </div>
-    </div>
-    <div class="card"><h3>Para la primera reunión, ten a mano</h3>
-      <ul><li>Qué sistemas usan hoy (caja, contabilidad, planilla, CRM).</li><li>Las tareas que más horas le quitan al equipo.</li><li>El número que te gustaría ver cada lunes.</li></ul>
-    </div>
-  </div></section>
-</div>
+<form id="f">
+<label>Nombre y empresa<input name="n" required autocomplete="name"></label>
+<label>Rubro<select name="r"><option>Restaurantes y bares</option><option>Inmobiliaria</option><option>Servicios financieros</option><option>Estudio o servicios profesionales</option><option>Otro</option></select></label>
+<label>¿Qué sistemas usan hoy?<input name="s" placeholder="Caja, planilla, contabilidad, CRM…"></label>
+<label>¿Qué tarea les quita más horas?<textarea name="t" required></textarea></label>
+<button class="btn" type="submit">Preparar mi mensaje</button>
+<div class="out" id="out" aria-live="polite"></div>
+<a class="btn ghost" id="copy" hidden href="#contacto">Copiar mensaje</a>
+</form>
+</div></div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a class="logo" href="#inicio" style="font-size:1.1rem">scale<span class="dot">.</span>lab</a>
-    <nav aria-label="Pie"><a href="#servicios">Servicios</a><a href="#industrias">Industrias</a><a href="#proyectos">Proyectos</a><a href="#como-trabajamos">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
-    <span>Agencia agéntica · Lima, Perú · © 2026 Scale Lab</span>
-  </div>
-</footer>
+<footer><div class="w"><a class="logo" href="#inicio" style="font-size:21px" aria-label="scale lab">scale<i style="height:22px;width:5px"></i><b>lab</b></a><span>Agencia agéntica · Lima, Perú · © 2026 Scale Lab</span></div></footer>
 
 <script>
-const ICON={
-  ask:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>',
-  reg:'<rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V5h10v6M7 15h2M11 15h2M15 15h2"/>',
-  tax:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r=".8"/><circle cx="14.5" cy="14.5" r=".8"/>',
-  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
-  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-  bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
-  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
-  grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>',
-  db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-  book:'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h6"/>',
-  ads:'<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
-  check:'<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>',
-  list:'<path d="M4 6h16M4 12h16M4 18h10"/>',
-  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-  loop:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
-  code:'<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>',
-  coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 7v2M12 17v-2"/>'
-};
-const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
-document.querySelectorAll("[data-i]").forEach(e=>e.innerHTML=svg(e.dataset.i));
-const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const K={ia:["","Agente IA"],au:["a","Automatización"],da:["d","Datos"]};
-
-
-const SC=[
-["agentes","Agentes de IA","Agentes que hacen el trabajo repetitivo de tu back office todos los días, con reglas que aprueba tu equipo.",["Cierre de caja y conciliación","Contabilidad diaria","SUNAT: SIRE, PLE y vencimientos"]],
-["dashboards","Dashboards y reportería","La data de todos tus sistemas en un tablero gerencial, en tiempo real y desde el celular.",["Resultados por local o área","Reporte automático cada lunes","Alertas cuando algo se sale de lo normal"]],
-["marketing","Meta Ads y marketing","Pauta que se mide en ventas, no en likes, con un agente que la revisa a diario.",["Optimización diaria de Meta Ads","Costo por venta y por cliente","Reseñas y clientes frecuentes"]],
-["erp","ERP e integraciones","Un solo sistema que junta caja, planilla, compras y gastos, conectado a las apps que ya usas.",["InfoRest, Buk, bancos y SUNAT","Activo fijo y gastos del local","Sin cambiar tus sistemas"]]];
-document.getElementById("svcCards").innerHTML=SC.map(s=>`<article class="sc"><div class="sc-img"><img src="media3/${s[0]}.jpg" alt="" loading="lazy"></div><div class="sc-body"><h3>${s[1]}</h3><p>${s[2]}</p><ul class="sc-list">${s[3].map(x=>`<li>${x}</li>`).join("")}</ul><a href="#contacto" class="sc-more">Conversemos →</a></div></article>`).join("");
-const INT=[["reg","InfoRest","POS y ventas"],["users","Buk","Planilla"],["tax","SUNAT","Tributario"],["bank","Bancos","Abonos"],["ads","Meta Ads","Publicidad"],["chat","WhatsApp","Alertas"],["grid","Excel","Reportes"]];
-document.getElementById("integ").innerHTML=INT.map(x=>`<div class="chip"><span class="ci">${svg(x[0])}</span><div style="min-width:0"><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join("");
-
-const SVC=[
- {name:"Datos y gestión",desc:"La base de todo: un solo lugar con tus números, listo para decidir.",items:[
-  ["da","ERP flexible a medida","Caja, planilla, compras, gastos y activo fijo en un sistema al que se le conectan las apps que ya usas."],
-  ["ia","Agentes de dashboard y reportería","Arman el tablero gerencial y el reporte del lunes solos, con alertas cuando algo se sale de lo normal."],
-  ["da","Tablero gerencial","Resultados por local o área hasta la utilidad neta, comparados con el periodo anterior."],
-  ["ia","Pregúntale a tu empresa","Escribe \"¿cuánto vendimos en octubre por canal?\" y responde con tu data real, en el chat o por WhatsApp."],
-  ["au","Reporte del lunes","Una página por local o área, con lo que subió, lo que bajó y qué revisar."]]},
- {name:"Administración y finanzas",desc:"El back office que hoy se hace a mano, con control humano.",items:[
-  ["ia","Cierre de caja y conciliación","Cruza caja, POS, bancos y apps de delivery, y avisa si alguien pagó de menos."],
-  ["ia","Facturas e insumos","Carga las facturas solas y avisa cuando un proveedor sube el precio."],
-  ["ia","Contabilidad y SUNAT","Ventas, compras y bancos ordenados cada día, SIRE conciliado y vencimientos avisados."],
-  ["au","Cobranza","Recordatorios por WhatsApp y correo con link de pago, y reporte de quién pagó."]]},
- {name:"Marketing y ventas",desc:"Más clientes, mejor atendidos y medidos hasta la venta.",items:[
-  ["ia","Agente de Meta Ads","Revisa la pauta a diario y mueve el presupuesto a lo que sí vende. Tú apruebas."],
-  ["da","Clientes frecuentes","Niveles según frecuencia y gasto, alertas de quién se está yendo y campañas para que vuelvan."],
-  ["ia","Reseñas y reputación","Pide reseñas a los contentos y alerta cuando alguien está molesto."]]}
-];
-document.getElementById("svc").innerHTML=SVC.map(b=>`<div class="svc-blk"><div><h2 style="font-size:1.5rem">${esc(b.name)}</h2><p>${esc(b.desc)}</p></div><div class="items">${b.items.map(i=>`<div class="item"><span class="kind ${K[i[0]][0]}">${K[i[0]][1]}</span><b>${esc(i[1])}</b><span>${esc(i[2])}</span></div>`).join("")}</div></div>`).join("");
-
-const WHY=[["check","Aprobación humana","Ningún agente mueve dinero ni publica sin las reglas que tu equipo aprobó."],["list","Todo queda registrado","Cada acción tiene bitácora, lista para tu contador o auditor."],["lock","Datos protegidos","Datos aislados por empresa y tratados según la Ley 29733."],["loop","Sin frenar la operación","Leemos copias de tus sistemas. Tu equipo sigue trabajando mientras construimos."],["code","El sistema es tuyo","Cuentas e infraestructura a nombre de tu empresa."],["coin","Precio cerrado","Cada fase tiene precio fijo y se paga contra entregas funcionando."]];
-document.getElementById("why").innerHTML=WHY.map(w=>`<div class="card"><span class="ic">${svg(w[0])}</span><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join("");
-
-const IND=[
- {id:"restaurantes",name:"Restaurantes y bares",title:"Cuánto le queda a cada local, cada semana.",pain:["Resultados por local recién al cierre del contador","Platos con cambios que suben el costo y no se cobran","Luz, agua y alquiler que nadie revisa hasta el recibo","Clientes frecuentes que nadie reconoce"],mods:[["Tablero de resultados por local","Ventas, costo primo, gastos, depreciación y utilidad neta."],["Excepciones de InfoRest","Lo que se va en platos modificados y no cobrados."],["Clientes por nivel","Frecuencia, gasto por cabeza y mesa guardada al reservar."],["Planilla desde Buk","Costo de personal y horas por local, sin digitar."],["Reseñas","Pide reseñas a los clientes contentos y alerta las malas."]]},
- {id:"inmobiliario",name:"Inmobiliario",title:"Del anuncio a la separación, sin leads perdidos.",pain:["Leads caros que nadie sigue a tiempo","Asesores sin control de respuesta","No se sabe qué canal trae ventas"],mods:[["Seguimiento de leads","Avisa qué lead lleva más de 24 horas sin respuesta y de qué asesor es."],["Auditor de asesores","Respuesta, citas ofrecidas y leads abandonados."],["Tablero de embudo","Lead, cita, visita, separación y venta por canal."]]},
- {id:"clinicas",name:"Clínicas",title:"Tu agenda llena y tus pacientes de vuelta.",pain:["Pacientes que no llegan a la cita","Pacientes que no vuelven al control"],mods:[["Anti inasistencias","Recordatorios y lista de espera."],["Reactivación","Escribe a quien le toca control."]]},
- {id:"retail",name:"Retail y Gamarra",title:"Ventas, stock y pauta en un solo lugar.",pain:["Ventas anotadas a mano","Stock que no cuadra","Clientes que compran una vez"],mods:[["Tablero de ventas y stock","Qué modelo y talla se vende y cuánto queda."],["Agente de Meta Ads","Presupuesto en lo que sí se vende."],["Recompra","Avisos de nueva colección a quien ya compró."]]},
- {id:"fondos",name:"Fondos y financieras",title:"Cada pago, cobro y reporte, a tiempo y trazable.",pain:["Conciliación manual de abonos","Reportes al regulador observados","Vencimientos controlados en Excel"],mods:[["Conciliación bancaria","Cruza cada abono con su cuota o deudor."],["Cumplimiento SMV","Reportes automáticos y trazables."],["Calendario de obligaciones","Pagos, cobros y reportes con alerta."]]},
- {id:"educacion",name:"Educación",title:"Toda consulta de admisión seguida hasta la matrícula.",pain:["Cientos de consultas a la vez","Visitas que no llegan","Pensiones cobradas a mano"],mods:[["Agente de admisión","Costos, becas y requisitos, y agenda la visita."],["Seguimiento de postulantes","Recordatorios por etapa."],["Cobranza","Recordatorios con link de pago."]]}
-];
-const tabs=document.getElementById("tabs"),ip=document.getElementById("ipanel");
-function showInd(id){
-  const d=IND.find(x=>x.id===id)||IND[0];
-  [...tabs.children].forEach(b=>{const on=b.dataset.id===d.id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
-  ip.innerHTML=`<div><span class="kick">${esc(d.name)}</span><h3>${esc(d.title)}</h3><ul class="plist">${d.pain.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div><div class="mods">${d.mods.map((m,i)=>`<div class="mod"><span class="n">${i+1}</span><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join("")}</div>`;
-}
-IND.forEach(d=>{const b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.dataset.id=d.id;b.textContent=d.name;b.onclick=()=>showInd(d.id);tabs.appendChild(b)});
-tabs.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft"].includes(e.key))return;const l=[...tabs.children],i=l.indexOf(document.activeElement);if(i<0)return;const n=l[(i+(e.key==="ArrowRight"?1:-1)+l.length)%l.length];n.focus();showInd(n.dataset.id)});
-showInd("restaurantes");
-
-const PAGES=["inicio","servicios","industrias","proyectos","como-trabajamos","contacto"];
-const menu=document.getElementById("menu"),burger=document.getElementById("burger");
-function route(){
-  const h=(location.hash||"#inicio").slice(1),p=PAGES.includes(h)?h:"inicio";
-  PAGES.forEach(x=>document.getElementById("p-"+x).hidden=x!==p);
-  menu.querySelectorAll("a").forEach(a=>{if(a.getAttribute("href")==="#"+p)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  menu.classList.remove("open");burger.setAttribute("aria-expanded","false");
-  window.scrollTo(0,0);
-}
-burger.onclick=()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
-addEventListener("hashchange",route);route();
-document.querySelectorAll("video").forEach(v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+const v=document.querySelector('.hero .photo'); if(v){v.addEventListener('error',()=>v.remove()); if(v.complete&&!v.naturalWidth) v.remove();}
+document.querySelectorAll('.cl img').forEach(i=>{const ok=()=>i.parentNode.classList.add('ok'),no=()=>i.remove(); if(i.complete){i.naturalWidth?ok():no()}else{i.addEventListener('load',ok);i.addEventListener('error',no)}});
+const f=document.getElementById('f'),out=document.getElementById('out'),cp=document.getElementById('copy');let msg='';
+f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);
+  msg=`Hola, soy ${d.get('n')}. Rubro: ${d.get('r')}.\nSistemas que usamos: ${d.get('s')||'por contar'}.\nLa tarea que más horas nos quita: ${d.get('t')}.\nQuiero agendar un diagnóstico.`;
+  out.textContent=msg;out.classList.add('on');cp.hidden=false;cp.textContent='Copiar mensaje'});
+cp.addEventListener('click',e=>{e.preventDefault();navigator.clipboard.writeText(msg).then(()=>cp.textContent='Copiado',()=>cp.textContent='Selecciona y copia el texto')});
 </script>
-
-</body></html>
+</body>
+</html>
